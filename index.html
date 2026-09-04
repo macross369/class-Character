@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>三甲品格航海團 ─ 弟子規品格航海日誌</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;900&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans TC', 'sans-serif'],
+            serif: ['Noto Serif TC', 'serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* 清爽明亮的晴空日光海洋淺色底 */
+    body {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 30%, #f8fafc 65%, #bae6fd 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: #0f172a;
+    }
+    
+    /* 清爽透亮白玻璃卡片質感 */
+    .ocean-glass-light {
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(186, 230, 253, 0.9);
+      box-shadow: 0 10px 30px -5px rgba(2, 132, 199, 0.08), 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .ocean-card-accent {
+      background: linear-gradient(135deg, rgba(240, 249, 255, 0.95) 0%, rgba(224, 242, 254, 0.85) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(125, 211, 252, 0.8);
+      box-shadow: 0 8px 24px -4px rgba(2, 132, 199, 0.1);
+    }
+
+    .ocean-glass-primary {
+      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+      border: 1px solid rgba(186, 230, 253, 0.4);
+      box-shadow: 0 10px 25px -3px rgba(3, 105, 161, 0.25);
+    }
+
+    .parchment-texture {
+      background-color: #fffdf9;
+      background-image: radial-gradient(#e5dbcb 0.8px, transparent 0.8px);
+      background-size: 16px 16px;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: rgba(14, 165, 233, 0.4);
+      border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(240, 249, 255, 0.6);
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
+
+  <header class="bg-white/85 backdrop-blur-md border-b border-sky-200 sticky top-0 z-40 px-4 py-3 shadow-xs">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- 標題與班級徽章 -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-300 to-amber-500 flex items-center justify-center text-slate-900 font-black shadow-md text-xl border border-white">
+          ⚓
+        </div>
+        <div>
+          <h1 class="text-sky-950 font-black text-lg md:text-xl tracking-wide flex items-center gap-2">
+            三甲品格航海團
+            <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 font-bold">三甲冒險號</span>
+          </h1>
+          <p class="text-sky-700 text-xs font-serif tracking-wider">《弟子規》生活修練・航海品格日誌</p>
+        </div>
+      </div>
+
+      <!-- 導航選單切換按鈕 -->
+      <nav class="flex items-center flex-wrap gap-1.5 bg-sky-50 p-1.5 rounded-xl border border-sky-200 shadow-inner text-xs md:text-sm">
+        <button id="nav-dashboard" onclick="switchView('dashboard')" class="nav-btn px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-slate-950 bg-amber-400 shadow-sm">
+          🗺️ 航海大廳 (全班地圖)
+        </button>
+        <button id="nav-recite" onclick="switchView('recite')" class="nav-btn px-3.5 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1.5">
+          📖 背誦總覽 (20週矩陣)
+        </button>
+        <button id="nav-logbook" onclick="switchView('logbook')" class="nav-btn px-3.5 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1.5">
+          📜 船員日誌 (個人檢核)
+        </button>
+        <button id="nav-bridge" onclick="switchView('bridge')" class="nav-btn px-3.5 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1.5">
+          🧭 大船長艦橋 (導師後台)
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
+
+    <section id="view-dashboard" class="flex flex-col gap-6">
+
+      <!-- 冒險號核心儀表板 -->
+      <div class="ocean-glass-primary rounded-2xl p-6 relative overflow-hidden text-white shadow-lg">
+        <div class="absolute -right-8 -bottom-8 opacity-20 text-9xl select-none pointer-events-none text-white">⛵</div>
+        <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
+          <div>
+            <div class="flex items-center gap-2 text-amber-300 text-xs md:text-sm font-bold tracking-wider uppercase mb-1">
+              <span>🌊 航行航程實時通報</span>
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black font-serif tracking-tight text-white mb-2 drop-shadow-sm">
+              「三甲冒險號」乘風破浪起航中
+            </h2>
+            <p class="text-sky-100 text-xs md:text-sm max-w-2xl leading-relaxed">
+              全班 6 位船員齊心划船、克服風浪、落實《弟子規》日常微習慣！累積航海金幣共同解鎖島嶼祕寶，每週全員達標更可觸發「順風滿帆」獲得神秘寶箱！
+            </p>
+          </div>
+
+          <!-- 關鍵指標數據卡片 -->
+          <div class="flex flex-wrap items-center gap-3 bg-white/15 backdrop-blur-md p-3 rounded-xl border border-white/30 shadow-sm">
+            <div class="px-3.5 py-1 border-r border-white/20 text-center">
+              <span class="text-sky-100 text-xs block">全班累積金幣</span>
+              <span id="stat-total-coins" class="text-2xl font-black text-amber-300 flex items-center justify-center gap-1">0 🪙</span>
+            </div>
+            <div class="px-3.5 py-1 border-r border-white/20 text-center">
+              <span class="text-sky-100 text-xs block">神秘寶箱總數</span>
+              <span id="stat-total-chests" class="text-2xl font-black text-white flex items-center justify-center gap-1">0 🎁</span>
+            </div>
+            <div class="px-3.5 py-1 text-center">
+              <span class="text-sky-100 text-xs block">當前航行階段</span>
+              <span id="stat-current-stage" class="text-sm font-bold text-amber-200 mt-1 block">第一站：啟航港灣</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 航海地圖與五大解鎖關卡 -->
+      <div class="ocean-glass-light rounded-2xl p-6 shadow-sm">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sky-950 font-serif font-black text-lg flex items-center gap-2">
+            <span>🗺️</span> 航海地圖與團體解鎖關卡
+          </h3>
+          <span class="text-xs text-sky-700 font-medium">全員齊心划船，累積金幣與寶箱共同解鎖班級專屬獎勵</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3.5" id="milestones-container">
+          <!-- JS 動態填入 5 個站點 -->
+        </div>
+      </div>
+
+      <!-- 6 位船員狀態總覽 -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sky-950 font-black text-lg flex items-center gap-2">
+            <span>🧑‍✈️</span> 6 位船員航海階級一覽
+          </h3>
+          <span class="text-xs text-sky-700 font-medium">點擊船員名牌可快速進入日誌進行檢核</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="crew-cards-container">
+          <!-- JS 動態填入 6 位船員資訊卡 -->
+        </div>
+      </div>
+
+      <!-- 階級晉升條件對照表 -->
+      <div class="ocean-glass-light rounded-2xl p-5 shadow-sm text-slate-800">
+        <h4 class="font-serif font-bold text-sky-950 mb-3 flex items-center gap-2">
+          <span>📜</span> 航海階級晉升條件與解鎖特權說明
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+          <div class="p-3.5 bg-sky-50/70 rounded-xl border border-sky-200">
+            <div class="font-bold text-slate-700 text-sm flex items-center justify-between mb-1">
+              <span>🥉 見習水手</span>
+              <span class="text-sky-800 font-mono font-bold">0-15 枚</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">發放「個人航海日誌」與基本船員卡冊，開始品格啟航修練。</p>
+          </div>
+          <div class="p-3.5 bg-sky-50/70 rounded-xl border border-sky-200">
+            <div class="font-bold text-sky-800 text-sm flex items-center justify-between mb-1">
+              <span>🥈 領航員</span>
+              <span class="text-sky-800 font-mono font-bold">16-30 枚</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">頒發「風帆徽章」。特權擇一：順風避難卡1張（延後一天補交作業）或換座位優先挑選權。</p>
+          </div>
+          <div class="p-3.5 bg-amber-50/70 rounded-xl border border-amber-200">
+            <div class="font-bold text-amber-800 text-sm flex items-center justify-between mb-1">
+              <span>🥇 大副</span>
+              <span class="text-amber-800 font-mono font-bold">31-50 枚</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">頒發「黃金羅盤勳章」。特權擇一：一日副船長/同樂會DJ體驗權，或指定一日午餐鄰座夥伴。</p>
+          </div>
+          <div class="p-3.5 bg-rose-50/70 rounded-xl border border-rose-200">
+            <div class="font-bold text-rose-800 text-sm flex items-center justify-between mb-1">
+              <span>👑 傳奇艦長</span>
+              <span class="text-rose-800 font-mono font-bold">51 枚以上</span>
+            </div>
+            <p class="text-slate-700 leading-relaxed">期末頒發正式「傳奇艦長證書」+ 照片張貼榮譽榜最高處 + 導師精選品格寶箱與共進午餐！</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-recite" class="hidden flex-col gap-6">
+
+      <!-- 頂部說明條 -->
+      <div class="ocean-glass-light rounded-2xl p-6 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div class="flex items-center gap-2 text-sky-700 text-xs font-bold uppercase tracking-wider mb-1">
+            <span>📖 全學期修練總圖表</span>
+            <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 text-[10px]">一覽 20 週完成狀況</span>
+          </div>
+          <h2 class="text-2xl font-black font-serif text-sky-950 flex items-center gap-2">
+            《弟子規》二十週背誦進度與認證矩陣
+          </h2>
+          <p class="text-slate-600 text-xs md:text-sm mt-1 max-w-2xl leading-relaxed">
+            供大船長及全班一覽所有學生 20 週口訣背誦狀態。點擊表格格位圖示即可即時完成背誦認證。系統將自動記錄<b>全文背完的優先登頂順序 (No.1, No.2...)</b>，激勵爭取卓越榮譽！
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="expandAllReciteQuotes()" class="px-3.5 py-2 bg-sky-100 hover:bg-sky-200 text-sky-800 rounded-xl text-xs font-bold transition border border-sky-300 flex items-center gap-1.5 shadow-sm">
+            📜 展開口訣原文對照
+          </button>
+        </div>
+      </div>
+
+      <!-- 全文背誦登頂榮譽名人堂 (優先順序記錄) -->
+      <div id="recite-hall-of-fame-card" class="ocean-glass-light rounded-2xl p-4 border border-amber-300 bg-amber-50/50 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">🏆</span>
+            <h4 class="font-serif font-black text-amber-950 text-sm">【全文通關登頂榮譽殿堂・優先順序紀錄榜】</h4>
+          </div>
+          <span class="text-[11px] text-amber-800 font-medium">記錄率先完成全本 20 週弟子規背誦之船員</span>
+        </div>
+        <div id="hall-of-fame-list" class="flex flex-wrap items-center gap-2 pt-1">
+          <!-- JS 動態填入登頂排名 -->
+        </div>
+      </div>
+
+      <!-- 6 位船員背誦通關統計橫卡 (含圖示) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3" id="recite-crew-stats">
+        <!-- JS 動態填入 6 位船員各自的背誦總數與航海階段圖示 -->
+      </div>
+
+      <!-- 20 週 x 6 位船員完整矩陣表格 -->
+      <div class="ocean-glass-light rounded-2xl p-5 shadow-sm text-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-sky-200">
+          <div class="flex items-center gap-2">
+            <span class="text-base">📋</span>
+            <span class="font-bold text-sm text-sky-950">背誦認證表格（點擊格位按鈕即時切換）</span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-slate-600">
+            <span class="flex items-center gap-1"><span class="w-5 h-5 rounded-md bg-amber-400 inline-flex items-center justify-center text-slate-950 font-bold text-[10px] border border-amber-500">⭐</span> 金星：已背熟通關</span>
+            <span class="flex items-center gap-1"><span class="w-5 h-5 rounded-md bg-sky-50 inline-flex items-center justify-center text-sky-800 font-bold text-[10px] border border-sky-200">○</span> 圓圈：練習挑戰中</span>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead class="bg-sky-50 text-sky-900 font-bold border-b border-sky-200">
+              <tr>
+                <th class="p-3 whitespace-nowrap text-center w-16">週次</th>
+                <th class="p-3 whitespace-nowrap w-24">篇章單元</th>
+                <th class="p-3 min-w-[220px]">航海修練口訣（點擊查看原文）</th>
+                <!-- 6位船員動態表頭 -->
+                <th class="p-2 text-center text-sky-950" id="recite-th-1">船員 1</th>
+                <th class="p-2 text-center text-sky-950" id="recite-th-2">船員 2</th>
+                <th class="p-2 text-center text-sky-950" id="recite-th-3">船員 3</th>
+                <th class="p-2 text-center text-sky-950" id="recite-th-4">船員 4</th>
+                <th class="p-2 text-center text-sky-950" id="recite-th-5">船員 5</th>
+                <th class="p-2 text-center text-sky-950" id="recite-th-6">船員 6</th>
+                <th class="p-3 text-center whitespace-nowrap">週操作</th>
+              </tr>
+            </thead>
+            <tbody id="recite-matrix-tbody" class="divide-y divide-sky-100">
+              <!-- JS 動態生成 20 週 x 6 位船員的矩陣列 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="view-logbook" class="hidden flex-col gap-5">
+
+      <!-- 船員切換與週次控制欄 -->
+      <div class="ocean-glass-light rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 shadow-sm">
+        <!-- 船員快速切換 -->
+        <div class="flex items-center gap-2">
+          <label for="logbook-student-select" class="text-xs text-sky-900 font-bold whitespace-nowrap">正在檢視船員：</label>
+          <select id="logbook-student-select" onchange="onLogbookStudentChange(this.value)" class="bg-sky-50 border border-sky-300 text-sky-950 font-bold text-sm rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 outline-none">
+            <!-- JS 動態填入 6 位船員 -->
+          </select>
+        </div>
+
+        <!-- 週次切換 -->
+        <div class="flex items-center gap-2">
+          <label for="logbook-week-select" class="text-xs text-sky-900 font-bold whitespace-nowrap">航海週次：</label>
+          <select id="logbook-week-select" onchange="onLogbookWeekChange(this.value)" class="bg-sky-50 border border-sky-300 text-sky-950 font-bold text-sm rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 outline-none">
+            <!-- JS 動態填入 20 週 -->
+          </select>
+        </div>
+
+        <!-- 快速按鈕切換前後週 -->
+        <div class="flex items-center gap-1">
+          <button onclick="changeWeek(-1)" class="px-3 py-1.5 bg-white hover:bg-sky-50 rounded-lg text-xs font-bold text-sky-800 border border-sky-200 shadow-sm">◀ 上一週</button>
+          <button onclick="changeWeek(1)" class="px-3 py-1.5 bg-white hover:bg-sky-50 rounded-lg text-xs font-bold text-sky-800 border border-sky-200 shadow-sm">下一週 ▶</button>
+        </div>
+      </div>
+
+      <!-- 學生個人資訊摘要橫幅 -->
+      <div id="logbook-student-banner" class="ocean-card-accent p-4 rounded-2xl flex flex-wrap items-center justify-between gap-4 shadow-sm">
+        <!-- JS 填入 -->
+      </div>
+
+      <!-- 核心日誌卡片 (清爽羊皮紙質感風格) -->
+      <div class="parchment-texture rounded-2xl border-2 border-amber-800/20 p-6 shadow-md text-slate-900 flex flex-col gap-6">
+
+        <!-- 週次主題與背誦口訣 -->
+        <div class="border-b border-amber-900/15 pb-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span id="logbook-badge" class="px-3 py-1 bg-amber-800 text-amber-50 rounded-lg text-xs font-black tracking-wider uppercase">
+              週週修練卡 第 01 週
+            </span>
+            <div id="recite-status-container" class="flex items-center gap-2">
+              <!-- 背誦弟子規狀態按鈕 -->
+            </div>
+          </div>
+
+          <h3 id="logbook-theme-title" class="text-2xl font-serif font-black text-amber-950 mb-2">
+            航海主題：總敘立志
+          </h3>
+
+          <!-- 口訣展示卷軸 -->
+          <div class="bg-amber-100/60 border-l-4 border-amber-600 p-4 rounded-r-xl my-3 shadow-inner">
+            <div class="text-xs text-amber-900 font-bold mb-1 flex items-center gap-1">
+              <span>📜</span>【本週航海修練口訣】
+            </div>
+            <p id="logbook-quote" class="font-serif text-lg md:text-xl font-bold text-slate-900 tracking-wider leading-relaxed">
+              「弟子規，聖人訓；首孝弟，次謹信；汎愛眾，而親仁；有餘力，則學文。」
+            </p>
+          </div>
+
+          <!-- 實踐目標 -->
+          <div class="bg-amber-50/80 border border-amber-200 p-3.5 rounded-xl text-xs md:text-sm text-amber-900 flex items-start gap-2">
+            <span class="text-base leading-none">🎯</span>
+            <div>
+              <span class="font-bold">【本週實踐目標】：</span>
+              <span id="logbook-goal" class="text-slate-800 font-medium">建立生活公約觀念，明白「品格常規優先於課業成績」，上課鐘響迅速就座。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 每日微習慣自主檢核欄 (週一至週五) -->
+        <div>
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="font-serif font-bold text-base text-amber-950 flex items-center gap-2">
+              <span>⚓</span>【每日微習慣自主檢核欄】
+            </h4>
+            <span class="text-xs text-slate-500 font-medium">做到請主動點選打勾（做到4天以上符合基本達標門檻）</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3" id="daily-checklist-container">
+            <!-- JS 動態生成 週一 至 週五 卡片 -->
+          </div>
+        </div>
+
+        <!-- 家庭港灣與家長回饋 -->
+        <div class="bg-amber-50/70 rounded-xl p-4 border border-amber-200 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-serif font-bold text-sm text-amber-950 flex items-center gap-2">
+              <span>🏠</span>【家庭港灣．家長觀察與鼓勵】
+            </h4>
+            <span class="text-xs text-amber-800">請家長於週五或六日共同檢核</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs font-medium">
+            <label class="flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-lg border border-amber-200 hover:border-amber-400">
+              <input type="radio" name="parent_rating" id="parent-rating-good" value="good" onchange="saveLogbookInputs()" class="text-amber-600 focus:ring-amber-500">
+              <span>🌟 本週在常規與生活態度上有良好表現！</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-lg border border-amber-200 hover:border-amber-400">
+              <input type="radio" name="parent_rating" id="parent-rating-practicing" value="practicing" onchange="saveLogbookInputs()" class="text-amber-600 focus:ring-amber-500">
+              <span>🌱 仍在練習中，繼續加油！</span>
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-1 text-xs">
+            <label class="text-slate-600 font-medium">家長具體回饋 / 簽名備註：</label>
+            <input type="text" id="parent-note-input" onblur="saveLogbookInputs()" placeholder="寫下對孩子的具體正面肯定或簽名（如：媽媽已簽名，生活習慣很棒！）" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <!-- 船員日誌專屬：大船長核章、卓越加碼與金幣發放欄 -->
+        <div class="bg-gradient-to-br from-sky-50 to-amber-50/60 border-2 border-sky-300 rounded-2xl p-5 flex flex-col gap-4 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🪙</span>
+              <h4 class="font-serif font-black text-sky-950 text-base">【大船長核章與金幣獎勵發放欄】</h4>
+            </div>
+            <span class="text-xs text-sky-800 font-medium">導師可於此直接檢視核算並給予加碼認證</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            
+            <!-- 1. 基本達標 (2枚) -->
+            <div class="p-3.5 bg-white rounded-xl border border-sky-200 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-xs text-sky-950 flex items-center gap-1.5">
+                    <span>⚓</span> 基本達標 (2枚)
+                  </span>
+                  <span id="logbook-base-status" class="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-800">
+                    檢驗中
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed mb-2">
+                  週一至週五自主檢核達 4 天以上，且有家長簽名認證。
+                </p>
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-slate-100 text-xs font-bold text-sky-900">
+                <input type="checkbox" id="logbook-check-base" onchange="updateLogbookCoins()" class="rounded text-sky-600 focus:ring-sky-500">
+                <span>核發基本達標 2 枚金幣</span>
+              </label>
+            </div>
+
+            <!-- 2. 卓越加碼 (加碼1枚) -->
+            <div class="p-3.5 bg-white rounded-xl border border-amber-200 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-xs text-amber-950 flex items-center gap-1.5">
+                    <span>🌟</span> 卓越表現加碼 (+1枚)
+                  </span>
+                  <span id="logbook-bonus-status" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                    未加發
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed mb-2">
+                  生活實踐特別到位，或獲家長寫下具體正面評語者。
+                </p>
+                <input type="text" id="logbook-bonus-reason" onblur="saveLogbookBonusDetails()" placeholder="加碼原因（例：用餐儀態優秀、家長讚許）" class="w-full bg-amber-50/50 border border-amber-200 rounded px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-amber-500 mb-2">
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-slate-100 text-xs font-bold text-amber-900">
+                <input type="checkbox" id="logbook-check-bonus" onchange="updateLogbookCoins()" class="rounded text-amber-600 focus:ring-amber-500">
+                <span>加發卓越加碼 1 枚金幣</span>
+              </label>
+            </div>
+
+            <!-- 3. 隨機航海任務 (加碼1枚) -->
+            <div class="p-3.5 bg-white rounded-xl border border-emerald-200 flex flex-col justify-between shadow-xs">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-bold text-xs text-emerald-950 flex items-center gap-1.5">
+                    <span>🧭</span> 隨機任務加碼 (+1枚)
+                  </span>
+                  <span id="logbook-random-status" class="text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+                    未觸發
+                  </span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed mb-2">
+                  樂於助人/守護夥伴，或突破風浪弱點連續3天徹底改善者。
+                </p>
+                <input type="text" id="logbook-random-reason" onblur="saveLogbookBonusDetails()" placeholder="事蹟紀錄（例：主動扶送受傷同學、整理圖書）" class="w-full bg-emerald-50/50 border border-emerald-200 rounded px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-emerald-500 mb-2">
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-slate-100 text-xs font-bold text-emerald-900">
+                <input type="checkbox" id="logbook-check-random" onchange="updateLogbookCoins()" class="rounded text-emerald-600 focus:ring-emerald-500">
+                <span>觸發任務加發 1 枚金幣</span>
+              </label>
+            </div>
+
+          </div>
+
+          <!-- 導師核章印鑑與本週金幣結算列 -->
+          <div class="p-4 bg-white rounded-xl border border-sky-200 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <!-- 大船長電子印章 -->
+              <button onclick="toggleTeacherStamp()" class="group relative px-4 py-2 rounded-xl border-2 border-dashed transition flex items-center gap-2" id="teacher-stamp-btn">
+                <span class="text-2xl" id="teacher-stamp-icon">⭕</span>
+                <div class="text-left">
+                  <div class="text-xs font-bold text-sky-950" id="teacher-stamp-title">大船長核章欄</div>
+                  <div class="text-[10px] text-slate-500" id="teacher-stamp-subtitle">點擊加蓋電子核章</div>
+                </div>
+              </button>
+              <div class="text-xs text-slate-600">
+                <span id="logbook-auto-criteria-text">自動判定：檢核天數統計中...</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="text-right">
+                <span class="text-xs text-slate-500 block">本週獲得航海金幣總數</span>
+                <span id="logbook-week-coins" class="text-2xl font-black text-amber-600">0 枚</span>
+              </div>
+              <button onclick="saveLogbookChanges()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-sm">
+                💾 儲存本日誌核發
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <section id="view-bridge" class="hidden flex-col gap-6">
+
+      <!-- 後台操作頂部說明列 -->
+      <div class="ocean-glass-light rounded-2xl p-5 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <h2 class="text-xl font-bold font-serif text-sky-950 flex items-center gap-2">
+            <span>🧭</span> 大船長管理艦橋 (每週批改與系統設定)
+          </h2>
+          <p class="text-xs text-slate-600 mt-1">
+            週五一覽快速核章、發放基本與卓越加碼金幣、勾選背誦認證與資料備份
+          </p>
+        </div>
+
+        <!-- 週次切換 -->
+        <div class="flex items-center gap-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-sky-900 font-bold">批改週次：</span>
+            <select id="bridge-week-select" onchange="onBridgeWeekChange(this.value)" class="bg-sky-50 border border-sky-300 text-sky-950 font-bold text-sm rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-amber-400 outline-none">
+              <!-- JS 動態填入 20 週 -->
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 位船員一覽快速核發面板 -->
+      <div class="ocean-glass-light rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 class="font-bold text-sm text-sky-950 flex items-center gap-2">
+              <span>📋</span> 本週 6 位船員核發一覽表
+            </h3>
+            <span class="text-xs text-slate-600">當 6 位船員皆基本達標時，系統將自動解鎖「順風滿帆」獲得 1 個神秘寶箱！</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="rescueRopeAction()" class="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-lg text-xs font-bold transition flex items-center gap-1 border border-sky-300 shadow-xs">
+              🪢 拋出「同舟共濟救援繩」
+            </button>
+            <button onclick="quickApproveAll()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs">
+              ⚡ 一鍵全員基本達標 (+2枚)
+            </button>
+          </div>
+        </div>
+
+        <!-- 批改表格 -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-slate-800 border-collapse">
+            <thead class="bg-sky-50 text-sky-900 uppercase text-[11px] font-bold border-b border-sky-200">
+              <tr>
+                <th class="p-3">船員姓名</th>
+                <th class="p-3">自主檢核天數</th>
+                <th class="p-3">家長簽名認證</th>
+                <th class="p-3 text-center">基本達標 (+2)</th>
+                <th class="p-3 text-center">卓越加碼 (+1)</th>
+                <th class="p-3 text-center">隨機任務 (+1)</th>
+                <th class="p-3 text-center">本週弟子規背誦</th>
+                <th class="p-3 text-right">本週小計</th>
+              </tr>
+            </thead>
+            <tbody id="bridge-table-body" class="divide-y divide-sky-100">
+              <!-- JS 動態生成 6 位船員的核定列 -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 儲存確認列 -->
+        <div class="mt-4 pt-4 border-t border-sky-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-sky-900 flex items-center gap-2">
+            <span id="bridge-full-sail-indicator" class="px-3 py-1 rounded-full bg-sky-50 text-sky-900 font-bold border border-sky-300">
+              順風滿帆檢驗中...
+            </span>
+          </div>
+          <button onclick="saveBridgeChanges()" class="px-6 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-sm shadow transition flex items-center gap-2">
+            💾 儲存並更新全班航行資料
+          </button>
+        </div>
+      </div>
+
+      <!-- 船員姓名修改與資料備份管理 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- 船員姓名設定卡 -->
+        <div class="ocean-glass-light rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
+          <h3 class="font-bold text-sm text-sky-950 flex items-center gap-2">
+            <span>✏️</span> 6 位船員自訂姓名
+          </h3>
+          <p class="text-xs text-slate-600">可將預設的「船員 1 號」替換為班上學生的真實姓名或航海代號：</p>
+          <div class="grid grid-cols-2 gap-2" id="student-name-editor">
+            <!-- JS 動態填入 6 個輸入框 -->
+          </div>
+          <button onclick="saveStudentNames()" class="mt-2 w-full py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 rounded-lg text-xs font-bold transition">
+            更新學生姓名清單
+          </button>
+        </div>
+
+        <!-- 資料備份與還原 -->
+        <div class="ocean-glass-light rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
+          <h3 class="font-bold text-sm text-sky-950 flex items-center gap-2">
+            <span>💾</span> 資料備份與安全性管理
+          </h3>
+          <p class="text-xs text-slate-600">
+            所有航行日誌與點數記錄皆保存在本機瀏覽器中。建議定期匯出 JSON 備份檔，或在新電腦上匯入還原！
+          </p>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <button onclick="exportDataJSON()" class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg text-xs font-bold text-emerald-800 transition flex items-center justify-center gap-1.5">
+              📥 匯出備份檔 (JSON)
+            </button>
+            <label class="flex-1 py-2 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg text-xs font-bold text-sky-900 transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
+              📤 匯入備份檔
+              <input type="file" id="import-file-input" onchange="importDataJSON(event)" class="hidden" accept=".json">
+            </label>
+          </div>
+          <button onclick="confirmResetData()" class="mt-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-medium transition">
+            ⚠️ 清除所有記錄並重設為初始範本
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- 自訂通知 Toast -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 萬用彈出視窗 (Modal Dialog) -->
+  <div id="custom-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="ocean-glass-light rounded-2xl max-w-md w-full p-6 text-slate-900 shadow-2xl flex flex-col gap-4 border border-sky-300">
+      <div class="flex items-center gap-3">
+        <div id="modal-icon" class="text-3xl">🎉</div>
+        <h4 id="modal-title" class="font-serif font-black text-lg text-sky-950">系統通知</h4>
+      </div>
+      <p id="modal-message" class="text-xs md:text-sm text-slate-700 leading-relaxed">
+        通知內容訊息。
+      </p>
+      <div id="modal-actions" class="flex items-center justify-end gap-2 pt-2 border-t border-sky-200">
+        <!-- JS 填入按鈕 -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       完整 20 週《弟子規》品格教育課程資料庫
+       ========================================================================== */
+    const DI_ZI_GUI_WEEKS = [
+      {
+        week: 1,
+        theme: "總敘立志",
+        chapter: "總敘",
+        quote: "弟子規，聖人訓；首孝弟，次謹信；汎愛眾，而親仁；有餘力，則學文。",
+        goal: "建立生活公約觀念，明白「品格常規優先於課業成績」，上課鐘響迅速就座。",
+        days: [
+          { day: "星期一", tasks: ["專心聆聽老師說明，明白做好人比考滿分更重要。", "上課前主動將桌面上非本節課的物品收進抽屜。"] },
+          { day: "星期二", tasks: ["早自習安靜閱讀或自習，不隨意離開座位走動。", "課堂發言時先舉手，等老師點名後才開口。"] },
+          { day: "星期三", tasks: ["上課鐘響 10 秒內回到座位並擺好課本與筆袋。", "能清楚記住並說出班級生活公約的前三項規定。"] },
+          { day: "星期四", tasks: ["今天在校園內主動完成一件幫助同學或班級的小善事。", "放學排隊離校時步伐整齊，不推擠前方同學。"] },
+          { day: "星期五", tasks: ["放學前自我檢視，確認本週均有落實班級生活公約。", "主動向老師與同學道「週末愉快，下週見」。"] }
+        ]
+      },
+      {
+        week: 2,
+        theme: "孝親尊師",
+        chapter: "入則孝 (一)",
+        quote: "父母呼，應勿緩；父母命，行勿懶；父母教，須敬聽；父母責，須順承。冬則溫，夏則凊；晨則省，昏則定；出必告，反必面；居有常，業無變。",
+        goal: "長輩叫喚 3 秒內抬頭大聲回應；早晚主動問好，出門回家主動報備。",
+        days: [
+          { day: "星期一", tasks: ["聽到老師或長輩叫名字，3 秒內抬頭大聲回答「有！」。", "老師交代指派的班級任務，立刻動身去完成不拖延。"] },
+          { day: "星期二", tasks: ["家人交代幫忙時，立刻放下手中的玩具或手機去執行。", "抵達教室後，主動精神飽滿地向老師與同學問好。"] },
+          { day: "星期三", tasks: ["早晨出門前，主動向家人大聲說「早安」。", "長輩在指導或叮嚀時，眼睛注視對方並專心聆聽。"] },
+          { day: "星期四", tasks: ["放學回家進門時，大聲向家人說「我回來了」。", "回家後立刻主動從書包拿出聯絡簿請家長查閱。"] },
+          { day: "星期五", tasks: ["晚上按時就寢不賴床，建立規律穩定的作息。", "假日前主動整理好書包，不把功課拖到最後一天。"] }
+        ]
+      },
+      {
+        week: 3,
+        theme: "自律負責",
+        chapter: "入則孝 (二)",
+        quote: "事雖小，勿擅為；苟擅為，子道虧。物雖小，勿私藏；苟私藏，親心傷。親所好，力為具；親所惡，謹為去。身有傷，貽親憂；德有傷，貽親羞。",
+        goal: "借用公私物一定先徵得同意；下課注意安全不推擠，撿到東西不私藏。",
+        days: [
+          { day: "星期一", tasks: ["借用同學文具或班級公物前，一定先開口徵得同意。", "在校園撿到任何金錢或物品，立刻送交老師處理。"] },
+          { day: "星期二", tasks: ["下課遊玩時遵守安全守則，不玩危險推擠的遊戲。", "借來的文具使用完畢後，立刻完整歸還物主。"] },
+          { day: "星期三", tasks: ["未經同學許可，絕不私自碰觸他人的鉛筆盒、書包及個人物品。", "走樓梯時一步一階靠右走，不跨階跳躍及奔跑。"] },
+          { day: "星期四", tasks: ["努力改掉一項個人壞習慣（如咬指甲、邊吃邊看電視）。", "做錯事時誠實面對，不讓父母與師長蒙羞。"] },
+          { day: "星期五", tasks: ["主動完成一項父母期望的好習慣（如主動吃完青菜）。", "放學前確認個人物品全部收進書包，不遺漏在教室。"] }
+        ]
+      },
+      {
+        week: 4,
+        theme: "溫和溝通",
+        chapter: "入則孝 (三)",
+        quote: "親愛我，孝何難；親憎我，孝方賢。親有過，諫使更；怡吾色，柔吾聲。諫不入，悅復諫；號泣隨，撻無怨。親有疾，藥先嘗；晝夜侍，不離床。喪三年，常悲咽；居處變，酒肉絕。喪盡禮，祭盡誠；事死者，如事生。",
+        goal: "被糾正時不頂嘴發脾氣；體恤父母辛勞，主動分擔家事並表達感恩。",
+        days: [
+          { day: "星期一", tasks: ["被師長或父母糾正時，不翻白眼、不當場頂嘴發脾氣。", "主動開口關心家人的身體狀況，詢問「今天會累嗎？」。"] },
+          { day: "星期二", tasks: ["若覺得自己被誤會，等心情平靜後用溫和語氣好好說明。", "在家中保持安靜，不吵鬧影響需要休息的家人。"] },
+          { day: "星期三", tasks: ["放學回家後主動倒一杯溫開水給辛苦工作的家人。", "聽到長輩嚴格要求時，能先冷靜深呼吸 3 秒鐘。"] },
+          { day: "星期四", tasks: ["家人身體不適或疲累時，主動幫忙分擔一項家事（如倒垃圾）。", "與家人溝通時聲音輕柔，不使用尖銳或賭氣的字眼。"] },
+          { day: "星期五", tasks: ["在聯絡簿或卡片中寫下一句感謝家人照顧的真心話。", "假日時主動整理自己的房間，減輕父母的家務負擔。"] }
+        ]
+      },
+      {
+        week: 5,
+        theme: "友愛包容",
+        chapter: "出則弟 (一)",
+        quote: "兄道友，弟道恭；兄弟睦，孝在中。財物輕，怨何生；言語忍，忿自泯。或飲食，或坐走；長者先，幼者後。長呼人，即代叫；人不在，己即到。",
+        goal: "不與手足同儕搶奪物品；排隊盛飯禮讓長者先行，主動補位助人。",
+        days: [
+          { day: "星期一", tasks: ["與兄弟姊妹或同儕分享學用品與玩具，不爭搶推擠。", "遇到物品分配不均時，能主動讓給同儕。"] },
+          { day: "星期二", tasks: ["心中感到生氣想罵人時，深呼吸數 5 秒，忍住傷人話語。", "營養午餐排隊盛飯時不插隊，禮讓服務同學與值日生。"] },
+          { day: "星期三", tasks: ["進出教室門口或走廊時，主動側身禮讓師長與同學先行。", "面對同儕無心的碰撞，能溫和地說「沒關係」。"] },
+          { day: "星期四", tasks: ["聽到別班老師在走廊找同學，主動幫忙進教室傳話。", "若被找的同學不在現場，主動詢問老師是否需要幫忙。"] },
+          { day: "星期五", tasks: ["在小組合作中能主動協助同伴，不計較誰做得比較多。", "放學整理環境時，主動幫忙值日生關電源及門窗。"] }
+        ]
+      },
+      {
+        week: 6,
+        theme: "尊師敬長",
+        chapter: "出則弟 (二)",
+        quote: "稱尊長，勿呼名；對尊長，勿見能。路遇長，疾趨揖；長無言，退恭立。騎下馬，乘下車；過猶待，百步餘。長者立，幼勿坐；長者坐，命乃坐。",
+        goal: "走廊遇見長輩停步鞠躬問好；師長站立指導時保持端正姿態。",
+        days: [
+          { day: "星期一", tasks: ["稱呼師長或長輩時加上正確職稱，絕不直呼長輩姓名。", "遇到高年級學長姐或服務學長，能禮貌打招呼。"] },
+          { day: "星期二", tasks: ["在校園走廊遇到校長、老師、志工媽媽，主動行禮問好。", "行禮時腳步確實停下、立正鞠躬，不邊走邊隨意揮手。"] },
+          { day: "星期三", tasks: ["師長或長輩站著指導全班時，自己坐姿端正不歪斜。", "老師進入教室時，全班起立敬禮動作迅速整齊。"] },
+          { day: "星期四", tasks: ["在長輩面前保持謙虛受教，不刻意炫耀自己的長處。", "同學受到稱讚時真心鼓掌，不搶風頭或說風涼話。"] },
+          { day: "星期五", tasks: ["家長接送時，上下車前要向接送的家長道謝。", "放學離校時，主動向校門口的導護老師問好說再見。"] }
+        ]
+      },
+      {
+        week: 7,
+        theme: "應對得體",
+        chapter: "出則弟 (三)",
+        quote: "尊長前，聲要低；低不聞，卻非宜。進必趨，退必遲；問起對，視勿移。事諸父，如事父；事諸兄，如事兄。",
+        goal: "回答師長問題眼神專注看對方；在辦公室說話音量適中不吵鬧。",
+        days: [
+          { day: "星期一", tasks: ["被點名回答問題時，起立並大方看著發問的老師。", "回答時眼神注視對方，不東張西望、不低頭揉手。"] },
+          { day: "星期二", tasks: ["在教室或辦公室內說話聲音放輕，不喧譁或尖叫。", "報告事情時音量適中，能讓對方聽得清楚明白。"] },
+          { day: "星期三", tasks: ["回答長輩問話時態度端莊，沒有抖腳或晃動身體。", "說完回答後等候老師指示，再有禮貌地坐下。"] },
+          { day: "星期四", tasks: ["進出教室或辦公室步伐穩重，不在室內空間奔跑疾行。", "對待學校清潔叔叔、廚工媽媽，如同自家人般禮貌問好。"] },
+          { day: "星期五", tasks: ["進出教室或辦公室輕聲關門，不大力甩門。", "在校內遇到訪客，主動微笑問好。"] }
+        ]
+      },
+      {
+        week: 8,
+        theme: "生活自理",
+        chapter: "謹 (一)",
+        quote: "朝起早，夜眠遲；老易至，惜此時。晨必盥，兼漱口；便溺回，輒淨手。冠必正，紐必結；襪與履，俱緊切。置冠服，有定位；勿亂頓，致污穢。",
+        goal: "早起上學不遲到；衣服鈕扣扣好、鞋帶繫緊，外套帽子整齊定位。",
+        days: [
+          { day: "星期一", tasks: ["早上準時起床不賴床，準時到校不遲到。", "上課鐘響前已在座位上準備好下一節課的用具。"] },
+          { day: "星期二", tasks: ["早中晚確實刷牙漱口，維持口腔乾淨衛生。", "如廁後確實用肥皂洗手，並擦乾雙手才進教室。"] },
+          { day: "星期三", tasks: ["每天進校門前檢查制服/便服整齊，扣子扣好、衣服紮好。", "隨時注意鞋帶是否繫緊，發現鬆開立刻蹲下繫好。"] },
+          { day: "星期四", tasks: ["外套與帽子整齊掛在椅背或置物櫃，絕不扔在地上。", "自己的書包與餐袋擺放在個人專屬位置，不阻礙走道。"] },
+          { day: "星期五", tasks: ["放學回家後，把脫下的鞋子在鞋櫃上排列整齊。", "主動將髒衣服放入洗衣籃，維持個人衛生自理。"] }
+        ]
+      },
+      {
+        week: 9,
+        theme: "勤儉端莊",
+        chapter: "謹 (二)",
+        quote: "衣貴潔，不貴華；上循分，下稱家。對飲食，勿揀擇；食適可，勿過則。年方少，勿飲酒；飲酒醉，最為醜。步從容，立端正；揖深圓，拜恭敬。勿踐閾，勿跛倚；勿箕踞，勿搖髀。",
+        goal: "午餐不挑食、落實光盤；坐姿挺拔不抖腿，行走沉穩不踩門檻。",
+        days: [
+          { day: "星期一", tasks: ["穿著以乾淨整潔為主，不和同學比較名牌球鞋與文具。", "營養午餐不挑食，每樣蔬菜均要盛取並努力吃完。"] },
+          { day: "星期二", tasks: ["坐著時不趴在桌上，維持良好的聽課儀態。", "盛裝飯菜量力而為，吃多少盛多少，落實珍惜食物。"] },
+          { day: "星期三", tasks: ["走廊行走步伐從容不狂奔，進出門口不踩踏門檻。", "站立時挺直腰桿，不斜靠在牆壁或走廊欄杆上。"] },
+          { day: "星期四", tasks: ["上課坐姿端正雙腳放平，絕不抖腿或搖晃椅子。", "愛惜現有的學用品，不因為外觀普通而嫌棄丟棄。"] },
+          { day: "星期五", tasks: ["向師長行禮鞠躬端正恭敬，雙手自然垂放或貼緊。"] }
+        ]
+      },
+      {
+        week: 10,
+        theme: "細心慎獨",
+        chapter: "謹 (三)",
+        quote: "緩揭簾，勿有聲；寬轉彎，勿觸棱。執虛器，如執盈；入虛室，如有人。事勿忙，忙多錯；勿畏難，勿輕略。鬥鬧場，絕勿近；邪僻事，絕勿問。",
+        goal: "開關門窗動作輕柔；轉角放慢速度，遇到危險嬉鬧立刻遠離報告。",
+        days: [
+          { day: "星期一", tasks: ["開關教室門窗與拉窗簾時輕手輕腳，不製造碰撞聲。", "拿取課桌椅時輕抬輕放，不隨意在地上拖行發出聲響。"] },
+          { day: "星期二", tasks: ["經過走廊轉彎處時放慢腳步靠右走，留出轉彎安全空間。", "遇到轉角處不突然加速，避免與對向師生發生碰撞。"] },
+          { day: "星期三", tasks: ["拿水壺、便當盒或清掃用具時雙手拿穩，行進不嬉鬧。", "獨自一人在教室或圖書館時，依然自律保持安靜。"] },
+          { day: "星期四", tasks: ["寫作業或解難題時不慌忙，遇到困難先冷靜思考嘗試。", "寫考卷時仔細審題檢查，不草率敷衍交卷。"] },
+          { day: "星期五", tasks: ["看到同學推擠打鬧立刻遠離並報告老師，絕不圍觀起鬨。", "拒絕參與不正當、危險的活動或惡搞遊戲。"] }
+        ]
+      },
+      {
+        week: 11,
+        theme: "尊重界線",
+        chapter: "謹 (四)",
+        quote: "將入門，問孰存；將上堂，聲必揚。人問誰，對以名；吾與我，不分明。用人物，須明求；倘不問，即為偷。借人物，及時還；後有急，借不難。",
+        goal: "進辦公室敲門喊報告並說出全名；借用文具清楚開口並及時歸還。",
+        days: [
+          { day: "星期一", tasks: ["進入辦公室或專科教室前先敲門，大聲喊「報告！」。", "進入長輩房間前先敲門，等長輩同意後才進入。"] },
+          { day: "星期二", tasks: ["別人詢問「是誰」時，清晰回答「我是三甲○○○」。", "撥打或接聽電話時，清楚表明自己的身分與姓名。"] },
+          { day: "星期三", tasks: ["想借用同學文具前，一定要有禮貌的開口徵求對方的同意。", "未經同學許可，絕不把手伸進他人抽屜或書包拿東西。"] },
+          { day: "星期四", tasks: ["別人如果不方便出借物品，能欣然接受不抱怨生氣。", "借來的物品能小心愛護，不弄髒也不弄壞。"] },
+          { day: "星期五", tasks: ["借來的書本或用具，用完當天立刻歸還原主並道謝。", "歸還圖書時將書本擺正放回，維護良好的借還書習慣。"] }
+        ]
+      },
+      {
+        week: 12,
+        theme: "言行誠實",
+        chapter: "信 (一)",
+        quote: "凡出言，信為先；詐與妄，奚可焉。話說多，不如少；惟其是，勿佞巧。奸巧語，穢污詞；市井氣，切戒之。見未真，勿輕言；知未的，勿輕傳。",
+        goal: "承諾的事一定做到，犯錯誠實坦承；全天禁用粗話與不實謠言。",
+        days: [
+          { day: "星期一", tasks: ["答應老師、同學或家長的事（如交作業、做家事）說到做到。", "不隨口誇大吹牛，說話誠實實在。"] },
+          { day: "星期二", tasks: ["做錯事或作業未完成時坦白說明，不編造謊言藉口。", "犯錯後能誠實向老師承認，並承擔應有的責任。"] },
+          { day: "星期三", tasks: ["今天在校園與家中整天沒有說任何一句髒話或粗話。", "沒親眼看清楚的事情不亂說，不隨意向老師告黑狀。"] },
+          { day: "星期四", tasks: ["戒除低俗的網路流行口頭禪，使用文明有禮的詞彙。", "不道聽途說，不隨便傳播未經證實的消息。"] },
+          { day: "星期五", tasks: ["說話簡單明瞭講重點，不油腔滑調、不狡辯。", "課堂討論時就事論事，真誠表達自己的想法。"] }
+        ]
+      },
+      {
+        week: 13,
+        theme: "慎諾自省",
+        chapter: "信 (二)",
+        quote: "事非宜，勿輕諾；苟輕諾，進退錯。凡道字，重且舒；勿急疾，勿模糊。彼說長，此說短；不關己，莫閒管。見人善，即思齊；縱去遠，以漸躋。見人惡，即內省；有則改，無加警。",
+        goal: "不答應幫忙違規的事；發言沉穩清晰；不理八卦，主動向優秀同學看齊。",
+        days: [
+          { day: "星期一", tasks: ["不隨便答應同學做不合適的事（如代寫作業、隱瞞違規）。", "課堂發言或朗讀時，咬字清晰、語速平穩不急促。"] },
+          { day: "星期二", tasks: ["遇到不合理的要求時，能堅定且有禮貌地說「不」。", "上台報告時聲音響亮，讓台下同學都能聽得清楚。"] },
+          { day: "星期三", tasks: ["遇到同學在背後議論是非八卦時，主動離開不湊熱鬧。", "觀察班上一位表現優秀的同學，主動學習他的好習慣。"] },
+          { day: "星期四", tasks: ["不在同學背後說長道短，專注做好自己的本分。", "在聯絡簿寫下一件值得自己學習的同學優點。"] },
+          { day: "星期五", tasks: ["看到同學犯錯被糾正，主動反省自己是否有相同的問題。", "若發現自己有同樣缺點，立刻下定決心改進。"] }
+        ]
+      },
+      {
+        week: 14,
+        theme: "勇於改過",
+        chapter: "信 (三)",
+        quote: "唯德學，唯才藝；不如人，當自礪。若衣服，若飲食；不如人，勿生慼。聞過怒，聞譽樂；損友來，益友卻。聞譽恐，聞過欣；直諒士，漸相親。無心非，名為錯；有心非，名為惡。過能改，歸於無；倘掩飾，增一辜。",
+        goal: "不攀比物質享受；虛心接受糾正並道謝，作業錯誤立刻主動訂正。",
+        days: [
+          { day: "星期一", tasks: ["專注提升自己的學業與品德，不因衣食享受不如人而自卑。", "被師長或同學指出缺點時，真誠說「謝謝提醒」不發脾氣。"] },
+          { day: "星期二", tasks: ["看到同學有好文具不心生嫉妒，專注用功充實自己。", "受到他人批評時先冷靜反思，不急於反唇相譏。"] },
+          { day: "星期三", tasks: ["受到師長表揚時保持謙虛，不驕傲自滿、不嘲笑他人。", "作業本發下有錯誤時立刻主動訂正，絕不塗改掩飾。"] },
+          { day: "星期四", tasks: ["無心犯錯時立刻主動道歉並補救（如弄掉物品主動撿起）。", "訂正完畢後主動交給老師複閱，展現負責態度。"] },
+          { day: "星期五", tasks: ["不故意做違規或惡作劇的事情，分清「過錯」與「故意」。", "樂於親近敢於當面指出自己缺點的正直好友。"] }
+        ]
+      },
+      {
+        week: 15,
+        theme: "博愛包容",
+        chapter: "汎愛眾 (一)",
+        quote: "凡是人，皆須愛；天同覆，地同載。行高者，名自高；人所重，非貌高。才大者，望自大；人所服，非言大。己有能，勿自私；人所能，勿輕訾。勿諂富，勿驕貧；勿厭故，勿喜新。",
+        goal: "主動協助學習較慢的同儕；不取笑同儕外貌，珍惜陪伴自己的舊物。",
+        days: [
+          { day: "星期一", tasks: ["課堂分組時，主動關心並協助學習較慢或害羞的組員。", "絕不拿同學的外貌、身材、膚色或家庭背景開惡意玩笑。"] },
+          { day: "星期二", tasks: ["友善對待同學，主動邀請一起參與活動。", "明白品格好比長得好看更令人尊敬，重視內在修養。"] },
+          { day: "星期三", tasks: ["自己擅長的事務樂於教導同學，不自私藏步。", "同學表現優秀或得獎時真心為對方鼓掌，不說酸言酸語。"] },
+          { day: "星期四", tasks: ["同學來請教功課時，能耐心用溫和口氣為對方解說。", "對於家庭環境不同的同儕一視同仁，不巴結也不瞧不起。"] },
+          { day: "星期五", tasks: ["愛護陪伴自己很久的舊書包與舊文具，不盲目喜新厭舊。", "珍惜與老朋友的情誼，不因為認識新朋友就冷落舊友。"] }
+        ]
+      },
+      {
+        week: 16,
+        theme: "體貼尊重",
+        chapter: "汎愛眾 (二)",
+        quote: "人不閒，勿事攪；人不安，勿話擾。人有短，切莫揭；人有私，切莫說。道人善，即是善；人知之，愈思勉。揚人惡，即是惡；疾之甚，禍且作。善相勸，德皆建；過不規，道兩虧。",
+        goal: "他人專注時不打擾；不揭人隱私，多公開稱讚善行，友善勸勉同儕。",
+        days: [
+          { day: "星期一", tasks: ["看到老師在改作業或同學在專心書寫時，能保持安靜。", "同學心情不好或難過時，不說風涼話也不用言語刺激對方。"] },
+          { day: "星期二", tasks: ["同學正在專心閱讀或思考時，不隨意干擾。", "能給予心情低落的同學溫暖的安慰與陪伴。"] },
+          { day: "星期三", tasks: ["知道同學的缺點或個人隱私，守口如瓶絕不到處宣傳。", "看到好友正要違規時，能溫和拉住他並給予友善提醒。"] },
+          { day: "星期四", tasks: ["今天在課堂或聯絡簿上，公開稱讚一位同學的具體善行。", "減少無意義的瑣碎告狀，多發現班級中的優點。"] },
+          { day: "星期五", tasks: ["不拿別人的糗事當作下課閒聊的笑料。", "收到好友的好意提醒時，能虛心接受並感謝對方。"] }
+        ]
+      },
+      {
+        week: 17,
+        theme: "換位同理",
+        chapter: "汎愛眾 (三)",
+        quote: "凡取與，貴分曉；與宜多，取宜少。將加人，先問己；己不欲，即速已。恩欲報，怨欲忘；報怨短，報恩長。待婢僕，身貴端；雖貴端，慈而寬。勢服人，心不然；理服人，方無言。",
+        goal: "己所不欲勿施於人；多付出少計較，以理服人，感謝校園服務人員。",
+        days: [
+          { day: "星期一", tasks: ["掃除分工或小組打掃時多承擔一點，不斤斤計較工作多寡。", "合作完成任務時，主動協助進度落後的同學。"] },
+          { day: "星期二", tasks: ["想捉弄別人前先想：「如果別人這樣對我，我會難過嗎？」。", "自己不喜歡被對待的方式，絕不加在任何同學身上。"] },
+          { day: "星期三", tasks: ["對曾經借我文具或教我功課的同學，真誠說聲「謝謝你」。", "和同學發生小摩擦時，主動原諒對方，不把怨恨記在心裡。"] },
+          { day: "星期四", tasks: ["對校園清潔叔叔、廚房媽媽真誠說「謝謝您，辛苦了」。", "擔任班幹部或小組長時，用禮貌態度講道理，不命令吼叫。"] },
+          { day: "星期五", tasks: ["接受校內志工長輩或其他長輩的服務時，雙手接物並點頭道謝。", "解決同儕爭端時就事論事，不靠人多勢眾以勢壓人。"] }
+        ]
+      },
+      {
+        week: 18,
+        theme: "擇友明辨",
+        chapter: "親仁",
+        quote: "同是人，類不齊；流俗眾，仁者希。果仁者，人多畏；言不諱，色不媚。能親仁，無限好；德日進，過日少。不親仁，無限害；小人進，百事壞。",
+        goal: "親近認真負責的良師益友；不盲從不良網路短影音，自我警惕向上。",
+        days: [
+          { day: "星期一", tasks: ["主動親近班上認真負責、遵守秩序的同學，向他看齊。", "不盲目跟風網路上的危險挑戰、惡搞影片或不良短影音。"] },
+          { day: "星期二", tasks: ["在下課時間多和態度正向的同學一起閱讀或運動。", "看到不適當的網路內容時主動關閉，不隨意模仿轉傳。"] },
+          { day: "星期三", tasks: ["面對敢於當面指出自己缺點的好朋友，心存感激不記恨。", "遠離會帶頭起鬨、嘲笑他人或破壞公物的朋友。"] },
+          { day: "星期四", tasks: ["珍惜願意提醒自己做對事情的正直朋友。", "遇到不良風氣時能堅守原則，勇敢說「這樣做不對」。"] },
+          { day: "星期五", tasks: ["檢視自己本週的言行，確認自己是否比上週更進步、更懂事。", "主動向一位自己敬佩的師長或同學表達學習的心願。"] }
+        ]
+      },
+      {
+        week: 19,
+        theme: "專注求知",
+        chapter: "餘力學文 (一)",
+        quote: "不力行，但學文；長浮華，成何人。但力行，不學文；任己見，昧理真。讀書法，有三到；心眼口，信皆要。方讀此，勿慕彼；此未終，彼勿起。寬為限，緊用功；工夫到，滯塞通。心有疑，隨札記；就人問，求確義。",
+        goal: "讀書做到心到眼到口到；專心致志不拖延，遇到疑問主動請教。",
+        days: [
+          { day: "星期一", tasks: ["課堂學習做到「心到、眼到、口到」，上課不發呆分心。", "朗讀課文或作答時全神貫注，眼睛看著課本不摸文具。"] },
+          { day: "星期二", tasks: ["一次專心讀完一本書或寫完一項功課，中途不換來換去。", "擬定好學期末複習進度，抓緊時間複習，不拖延散漫。"] },
+          { day: "星期三", tasks: ["寫作業時不邊寫邊玩，一氣呵成完成當日作業。", "提早完成複習任務，給自己留出充足的檢查時間。"] },
+          { day: "星期四", tasks: ["遇到不懂的國字、詞語或數學題，立刻用筆記本記下。", "主動拿著筆記向老師或同學請教，直到徹底弄懂為止。"] },
+          { day: "星期五", tasks: ["將弟子規學到的品格，今天立刻在生活中具體做出來。", "堅持學行合一，不做只會背書卻不會實踐的人。"] }
+        ]
+      },
+      {
+        week: 20,
+        theme: "自律整潔",
+        chapter: "餘力學文 (二)",
+        quote: "房室清，牆壁淨；几案潔，筆硯正。墨磨偏，心不端；字不敬，心先病。列典籍，有定處；讀看畢，還原處。雖有急，卷束齊；有缺壞，就補之。非聖書，屏勿視；蔽聰明，壞心志。勿自暴，勿自棄；聖與賢，可馴致。",
+        goal: "抽屜置物櫃整潔有序；作業字跡端正，回顧全學期品格成長肯定自我。",
+        days: [
+          { day: "星期一", tasks: ["放學前徹底整理個人抽屜與置物櫃，保持書籍排列整齊。", "寫作業時坐姿端正、握筆正確，字跡工整不潦草。"] },
+          { day: "星期二", tasks: ["個人桌面上除了上課用具，不堆放任何雜物與垃圾。", "看完的圖書立刻放回班級圖書角原位，不隨手亂放。"] },
+          { day: "星期三", tasks: ["用心寫好每一個字，不塗抹凌亂，保持本子乾淨。", "發現自己的課本或班級圖書有破損，主動拿膠帶黏補好。"] },
+          { day: "星期四", tasks: ["主動拒絕觀看不健康、暴力或有害的網路資訊與不良書刊。", "面對期末評量保持平常心，堅持努力到底不自暴自棄。"] },
+          { day: "星期五", tasks: ["回顧全學期 20週的品格修練，肯定自己的蛻變與成長！", "感謝老師與家長一學期的陪伴，立志成為有禮有德的小君子。"] }
+        ]
+      }
+    ];
+
+    /* 五大解鎖關卡配置 */
+    const MILESTONES = [
+      { id: 1, name: "第一站 啟航港灣", reqCoins: 20, reqChests: 0, reward: "【船員慶功桌遊會 (20分鐘)】", desc: "順利出港！全班在甲板（教室）一起玩桌遊，培養航海合作默契。" },
+      { id: 2, name: "第二站 補給島嶼", reqCoins: 50, reqChests: 2, reward: "【船長特調：下午茶補給派對】", desc: "船員辛苦划船補充能量，全班在教室開微型下午茶會。" },
+      { id: 3, name: "第三站 神秘風暴海域", reqCoins: 100, reqChests: 5, reward: "【船艙電影院 ＋ 自由艙位一日】", desc: "教室窗簾拉上變身放映室；船員可自由調整桌椅角度觀賞。" },
+      { id: 4, name: "第四站 海盜解密島", reqCoins: 170, reqChests: 10, reward: "【航海密室逃脫：校園尋寶】", desc: "大船長為 6 位船員量身設計校園地圖關卡，尋找品格寶藏。" },
+      { id: 5, name: "終極站 品格黃金寶藏島", reqCoins: 260, reqChests: 15, reward: "【三甲冒險號：戶外探索野餐日】", desc: "全員登陸寶藏島！到校園草皮野餐，或由船長帶領特別體驗活動。" }
+    ];
+
+    const STORAGE_KEY = 'CHARACTER_VOYAGE_DATA_V3_LIGHT';
+
+    function createInitialState() {
+      return {
+        students: [
+          { id: 1, name: "船員 1 號", perksUsed: {}, completedAt: null },
+          { id: 2, name: "船員 2 號", perksUsed: {}, completedAt: null },
+          { id: 3, name: "船員 3 號", perksUsed: {}, completedAt: null },
+          { id: 4, name: "船員 4 號", perksUsed: {}, completedAt: null },
+          { id: 5, name: "船員 5 號", perksUsed: {}, completedAt: null },
+          { id: 6, name: "船員 6 號", perksUsed: {}, completedAt: null }
+        ],
+        completionRanks: [],
+        records: {},
+        mysteryChestsBonus: 0,
+        rescueRopes: {}
+      };
+    }
+
+    let appState = loadState();
+    let currentActiveView = 'dashboard';
+    let currentLogbookStudentId = 1;
+    let currentSelectedWeek = 1;
+    let allQuotesExpanded = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.completionRanks) parsed.completionRanks = [];
+          return parsed;
+        }
+      } catch (e) {
+        console.error("Failed to load local storage:", e);
+      }
+      return createInitialState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error("Failed to save to local storage:", e);
+      }
+    }
+
+    function getWeekRecord(studentId, week) {
+      if (!appState.records[studentId]) {
+        appState.records[studentId] = {};
+      }
+      if (!appState.records[studentId][week]) {
+        appState.records[studentId][week] = {
+          checks: [false, false, false, false, false, false, false, false, false, false],
+          parentRating: 'good',
+          parentNote: '',
+          baseCoin: 0,
+          bonusCoin: 0,
+          bonusReason: '',
+          randomCoin: 0,
+          randomReason: '',
+          teacherStamp: false,
+          recited: false
+        };
+      }
+      return appState.records[studentId][week];
+    }
+
+    function calculateStudentCoins(studentId) {
+      let total = 0;
+      if (!appState.records[studentId]) return 0;
+      for (let w = 1; w <= 20; w++) {
+        const rec = appState.records[studentId][w];
+        if (rec) {
+          total += (Number(rec.baseCoin) || 0) + (Number(rec.bonusCoin) || 0) + (Number(rec.randomCoin) || 0);
+        }
+      }
+      return total;
+    }
+
+    function getRankInfo(coins) {
+      if (coins >= 51) {
+        return { title: "傳奇艦長", badge: "👑", classColor: "text-rose-600", bgBadge: "bg-rose-100 text-rose-800 border-rose-300", nextLevel: "最高榮譽", needed: 0 };
+      } else if (coins >= 31) {
+        return { title: "大副", badge: "🥇", classColor: "text-amber-600", bgBadge: "bg-amber-100 text-amber-800 border-amber-300", nextLevel: "傳奇艦長 (51枚)", needed: 51 - coins };
+      } else if (coins >= 16) {
+        return { title: "領航員", badge: "🥈", classColor: "text-sky-700", bgBadge: "bg-sky-100 text-sky-800 border-sky-300", nextLevel: "大副 (31枚)", needed: 31 - coins };
+      } else {
+        return { title: "見習水手", badge: "🥉", classColor: "text-slate-600", bgBadge: "bg-slate-100 text-slate-700 border-slate-300", nextLevel: "領航員 (16枚)", needed: 16 - coins };
+      }
+    }
+
+    function getReciteStageInfo(count) {
+      if (count >= 20) {
+        return { icon: "👑", title: "全文大滿貫", color: "text-amber-600", bg: "bg-amber-100 text-amber-900 border-amber-300" };
+      } else if (count >= 15) {
+        return { icon: "⚓", title: "破浪在即", color: "text-sky-700", bg: "bg-sky-100 text-sky-800 border-sky-300" };
+      } else if (count >= 10) {
+        return { icon: "🧭", title: "穩舵前行", color: "text-indigo-700", bg: "bg-indigo-50 text-indigo-800 border-indigo-200" };
+      } else if (count >= 5) {
+        return { icon: "⛵", title: "揚帆出海", color: "text-cyan-700", bg: "bg-cyan-50 text-cyan-800 border-cyan-200" };
+      } else {
+        return { icon: "🌱", title: "啟航萌芽", color: "text-emerald-700", bg: "bg-emerald-50 text-emerald-800 border-emerald-200" };
+      }
+    }
+
+    function getRecitedCount(studentId) {
+      let count = 0;
+      for (let w = 1; w <= 20; w++) {
+        if (getWeekRecord(studentId, w).recited) count++;
+      }
+      return count;
+    }
+
+    function updateCompletionRanks() {
+      if (!appState.completionRanks) appState.completionRanks = [];
+
+      appState.students.forEach(s => {
+        const count = getRecitedCount(s.id);
+        const idx = appState.completionRanks.indexOf(s.id);
+
+        if (count === 20) {
+          if (idx === -1) {
+            appState.completionRanks.push(s.id);
+            s.completedAt = new Date().toLocaleDateString('zh-TW');
+          }
+        } else {
+          if (idx !== -1) {
+            appState.completionRanks.splice(idx, 1);
+            s.completedAt = null;
+          }
+        }
+      });
+      saveState();
+    }
+
+    function calculateClassTotalCoins() {
+      let sum = 0;
+      appState.students.forEach(s => {
+        sum += calculateStudentCoins(s.id);
+      });
+      return sum;
+    }
+
+    function calculateTotalMysteryChests() {
+      let chests = appState.mysteryChestsBonus || 0;
+      for (let w = 1; w <= 20; w++) {
+        let allAchieved = true;
+        for (const s of appState.students) {
+          const rec = getWeekRecord(s.id, w);
+          if (rec.baseCoin < 2) {
+            allAchieved = false;
+            break;
+          }
+        }
+        if (allAchieved) chests += 1;
+      }
+      return chests;
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-700 text-white border border-emerald-300' : type === 'warning' ? 'bg-amber-600 text-white border border-amber-300' : 'bg-sky-900 text-white border border-sky-300';
+      toast.className = `${bg} shadow-lg px-4 py-3 rounded-xl text-xs font-bold flex items-center gap-2 transform transition-all duration-300 translate-y-2 opacity-0`;
+      toast.innerHTML = `<span>⛵</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      }, 50);
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+
+    function showModal(title, message, icon = '🎉', actions = [{ label: '了解', primary: true, onClick: hideModal }]) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-message').textContent = message;
+      document.getElementById('modal-icon').textContent = icon;
+      const actionsContainer = document.getElementById('modal-actions');
+      actionsContainer.innerHTML = '';
+      actions.forEach(act => {
+        const btn = document.createElement('button');
+        btn.textContent = act.label;
+        btn.className = act.primary 
+          ? 'px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow'
+          : 'px-4 py-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-xs rounded-xl transition border border-sky-300';
+        btn.onclick = () => {
+          if (act.onClick) act.onClick();
+          hideModal();
+        };
+        actionsContainer.appendChild(btn);
+      });
+      document.getElementById('custom-modal').classList.remove('hidden');
+      document.getElementById('custom-modal').classList.add('flex');
+    }
+
+    function hideModal() {
+      document.getElementById('custom-modal').classList.add('hidden');
+      document.getElementById('custom-modal').classList.remove('flex');
+    }
+
+    function switchView(viewName) {
+      currentActiveView = viewName;
+      const views = ['dashboard', 'recite', 'logbook', 'bridge'];
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (el) {
+          el.classList.add('hidden');
+          el.classList.remove('flex');
+        }
+        const btn = document.getElementById(`nav-${v}`);
+        if (btn) {
+          btn.classList.remove('bg-amber-400', 'text-slate-950', 'shadow-sm', 'font-bold');
+          btn.classList.add('text-sky-800', 'font-medium');
+        }
+      });
+
+      const activeBtn = document.getElementById(`nav-${viewName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-amber-400', 'text-slate-950', 'shadow-sm', 'font-bold');
+        activeBtn.classList.remove('text-sky-800', 'font-medium');
+      }
+
+      const activeViewEl = document.getElementById(`view-${viewName}`);
+      if (activeViewEl) {
+        activeViewEl.classList.remove('hidden');
+        activeViewEl.classList.add('flex');
+      }
+
+      if (viewName === 'dashboard') renderDashboard();
+      if (viewName === 'recite') renderReciteMatrix();
+      if (viewName === 'logbook') renderLogbook();
+      if (viewName === 'bridge') renderBridge();
+    }
+
+    function renderDashboard() {
+      const classCoins = calculateClassTotalCoins();
+      const classChests = calculateTotalMysteryChests();
+
+      document.getElementById('stat-total-coins').textContent = `${classCoins} 🪙`;
+      document.getElementById('stat-total-chests').textContent = `${classChests} 🎁`;
+
+      let currentStageName = "第一站：啟航港灣";
+      for (let i = MILESTONES.length - 1; i >= 0; i--) {
+        const m = MILESTONES[i];
+        if (classCoins >= m.reqCoins && classChests >= m.reqChests) {
+          currentStageName = m.name;
+          break;
+        }
+      }
+      document.getElementById('stat-current-stage').textContent = currentStageName;
+
+      const milestonesContainer = document.getElementById('milestones-container');
+      milestonesContainer.innerHTML = '';
+      MILESTONES.forEach(m => {
+        const isUnlocked = (classCoins >= m.reqCoins && classChests >= m.reqChests);
+        const card = document.createElement('div');
+        card.className = `p-4 rounded-xl border flex flex-col justify-between transition-all ${
+          isUnlocked 
+            ? 'bg-amber-50/90 border-amber-300 shadow-sm' 
+            : 'bg-white/80 border-sky-200 opacity-90'
+        }`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-1 mb-1.5">
+              <span class="text-xs font-bold font-serif ${isUnlocked ? 'text-amber-900 font-black' : 'text-sky-950'}">${m.name}</span>
+              <span class="text-xs font-bold ${isUnlocked ? 'text-emerald-600' : 'text-slate-400'}">${isUnlocked ? '✓ 已解鎖' : '🔒 航行中'}</span>
+            </div>
+            <div class="text-[11px] font-mono text-sky-800 mb-1 font-medium">
+              門檻: ${m.reqCoins}金幣 ${m.reqChests > 0 ? `+ ${m.reqChests}寶箱` : ''}
+            </div>
+            <div class="text-xs font-bold text-slate-800 mb-1 leading-snug">${m.reward}</div>
+            <p class="text-[11px] text-slate-500 leading-relaxed">${m.desc}</p>
+          </div>
+          <div class="mt-3 pt-2 border-t border-sky-100 text-[10px] text-slate-600 flex items-center justify-between">
+            <span>進度:</span>
+            <span class="font-bold ${isUnlocked ? 'text-amber-600' : 'text-sky-700'}">${Math.min(100, Math.round((classCoins / m.reqCoins) * 100))}%</span>
+          </div>
+        `;
+        milestonesContainer.appendChild(card);
+      });
+
+      // 修正問題 1：全面採用 p-5 md:p-6 與良好邊距排版，防止圖標和文字貼齊外框
+      const crewContainer = document.getElementById('crew-cards-container');
+      crewContainer.innerHTML = '';
+      appState.students.forEach(s => {
+        const coins = calculateStudentCoins(s.id);
+        const rank = getRankInfo(coins);
+        const recited = getRecitedCount(s.id);
+        const stageInfo = getReciteStageInfo(recited);
+        
+        const compIndex = appState.completionRanks ? appState.completionRanks.indexOf(s.id) : -1;
+        const completionTag = compIndex !== -1 ? `🥇 登頂 No.${compIndex + 1}` : '';
+
+        const card = document.createElement('div');
+        card.className = 'ocean-glass-light rounded-2xl p-5 md:p-6 hover:border-sky-400 transition shadow-sm cursor-pointer group flex flex-col justify-between';
+        card.onclick = () => {
+          currentLogbookStudentId = s.id;
+          switchView('logbook');
+        };
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-sky-100 border border-sky-200 flex items-center justify-center text-2xl shadow-xs shrink-0">
+                  ${rank.badge}
+                </div>
+                <div>
+                  <h4 class="font-bold text-sky-950 text-base group-hover:text-amber-600 transition flex items-center gap-1.5">
+                    ${s.name}
+                    ${completionTag ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-300 font-bold">${completionTag}</span>` : ''}
+                  </h4>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full border ${rank.bgBadge} font-bold inline-block mt-1">
+                    ${rank.title}
+                  </span>
+                </div>
+              </div>
+              <div class="text-right">
+                <div class="text-amber-600 font-black text-xl leading-none flex items-center justify-end gap-1">
+                  ${coins} <span class="text-xs">🪙</span>
+                </div>
+                <div class="text-[11px] text-slate-500 mt-1">累積金幣</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-xs text-slate-700 pt-3 border-t border-sky-100">
+              <div class="flex justify-between text-[11px] items-center">
+                <span class="text-slate-600 flex items-center gap-1">
+                  <span>${stageInfo.icon}</span> 背誦進度（${stageInfo.title}）：
+                </span>
+                <span class="font-bold text-sky-900">${recited} / 20 週</span>
+              </div>
+              <div class="w-full bg-sky-100 h-2 rounded-full overflow-hidden">
+                <div class="bg-gradient-to-r from-sky-500 to-amber-400 h-full rounded-full transition-all" style="width: ${(recited / 20) * 100}%"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-slate-500 pt-1">
+                <span>下一階級：${rank.nextLevel}</span>
+                <span>${rank.needed > 0 ? `尚缺 ${rank.needed} 枚` : '已登頂'}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-4 pt-2 text-right">
+            <span class="text-xs text-sky-700 group-hover:text-amber-700 inline-flex items-center gap-1 font-bold">
+              進入個人日誌檢核 ➔
+            </span>
+          </div>
+        `;
+        crewContainer.appendChild(card);
+      });
+    }
+
+    function renderReciteMatrix() {
+      updateCompletionRanks();
+
+      // 渲染登頂名人堂
+      const fameList = document.getElementById('hall-of-fame-list');
+      fameList.innerHTML = '';
+      if (!appState.completionRanks || appState.completionRanks.length === 0) {
+        fameList.innerHTML = `<span class="text-xs text-slate-500 italic py-1">目前尚無船員完成 20 週全文通關，全員航向登頂挑戰中！</span>`;
+      } else {
+        appState.completionRanks.forEach((sid, idx) => {
+          const student = appState.students.find(s => s.id === sid);
+          const badgeIcon = idx === 0 ? '🥇 榜首率先登頂' : idx === 1 ? '🥈 第二位登頂' : idx === 2 ? '🥉 第三位登頂' : `第 ${idx + 1} 位登頂`;
+          const item = document.createElement('div');
+          item.className = 'px-3 py-1 bg-amber-100/90 border border-amber-300 rounded-xl text-xs font-bold text-amber-950 flex items-center gap-1.5 shadow-xs';
+          item.innerHTML = `<span>${badgeIcon}:</span><span class="text-sky-950">${student?.name || sid}</span>`;
+          fameList.appendChild(item);
+        });
+      }
+
+      // 更新 6 位船員各自的小型背誦進度卡
+      const statsContainer = document.getElementById('recite-crew-stats');
+      statsContainer.innerHTML = '';
+      appState.students.forEach(s => {
+        const count = getRecitedCount(s.id);
+        const percent = Math.round((count / 20) * 100);
+        const stageInfo = getReciteStageInfo(count);
+        const compIndex = appState.completionRanks ? appState.completionRanks.indexOf(s.id) : -1;
+
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-xl border flex flex-col justify-between ${
+          count === 20 
+            ? 'bg-amber-50 border-amber-300 shadow-xs' 
+            : 'bg-white border-sky-200'
+        }`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-xs text-sky-950 truncate">${s.name}</span>
+              <span class="text-xs font-mono font-bold text-sky-800">${count}/20</span>
+            </div>
+            <div class="flex items-center gap-1 mt-1">
+              <span class="text-base">${stageInfo.icon}</span>
+              <span class="text-[10px] font-bold ${stageInfo.color}">${stageInfo.title}</span>
+            </div>
+            <div class="w-full bg-sky-100 h-1.5 rounded-full overflow-hidden my-1.5">
+              <div class="bg-gradient-to-r from-sky-400 to-amber-400 h-full rounded-full" style="width: ${percent}%"></div>
+            </div>
+          </div>
+          <div class="text-[10px] text-right font-medium text-slate-500">
+            ${compIndex !== -1 ? `<span class="text-amber-700 font-black">登頂 No.${compIndex + 1}</span>` : `${percent}% 完成`}
+          </div>
+        `;
+        statsContainer.appendChild(card);
+      });
+
+      // 更新表頭
+      appState.students.forEach((s, idx) => {
+        const th = document.getElementById(`recite-th-${idx + 1}`);
+        const count = getRecitedCount(s.id);
+        const stage = getReciteStageInfo(count);
+        if (th) {
+          th.innerHTML = `
+            <div class="flex flex-col items-center">
+              <span>${s.name}</span>
+              <span class="text-[10px] font-normal text-slate-500 mt-0.5">${stage.icon} ${count}週</span>
+            </div>
+          `;
+        }
+      });
+
+      // 修正問題 2：移除「練習中」與「已通過」文字，改為純圖示按鈕 (⭐ / ○)
+      const tbody = document.getElementById('recite-matrix-tbody');
+      tbody.innerHTML = '';
+
+      DI_ZI_GUI_WEEKS.forEach(w => {
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-sky-50/70 transition border-b border-sky-100';
+
+        let allRecitedThisWeek = true;
+        appState.students.forEach(s => {
+          if (!getWeekRecord(s.id, w.week).recited) allRecitedThisWeek = false;
+        });
+
+        let studentCellsHtml = '';
+        appState.students.forEach(s => {
+          const rec = getWeekRecord(s.id, w.week);
+          const isRecited = rec.recited;
+          studentCellsHtml += `
+            <td class="p-2 text-center">
+              <button onclick="toggleReciteMatrix(${s.id}, ${w.week})" 
+                title="${s.name} 第 ${w.week} 週：${isRecited ? '已通過 (點擊取消認證)' : '練習中 (點擊標記通過)'}"
+                class="w-8 h-8 rounded-xl font-bold transition transform active:scale-95 flex items-center justify-center mx-auto text-sm shadow-2xs ${
+                  isRecited 
+                    ? 'bg-amber-400 text-slate-950 border border-amber-300' 
+                    : 'bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200'
+                }">
+                <span>${isRecited ? '⭐' : '○'}</span>
+              </button>
+            </td>
+          `;
+        });
+
+        row.innerHTML = `
+          <td class="p-3 text-center font-mono font-bold text-sky-800">
+            第 ${String(w.week).padStart(2, '0')} 週
+          </td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-200 text-[11px] font-bold block whitespace-nowrap text-center">
+              ${w.chapter}
+            </span>
+            <span class="text-xs text-slate-700 block text-center mt-1 font-medium">${w.theme}</span>
+          </td>
+          <td class="p-3">
+            <div class="cursor-pointer" onclick="toggleSingleQuote(${w.week})">
+              <div class="flex items-center gap-1.5 text-xs text-sky-950 font-serif font-bold">
+                <span class="text-amber-500">📜</span>
+                <span class="truncate max-w-xs md:max-w-md text-slate-800">${w.quote}</span>
+              </div>
+              <p id="recite-quote-full-${w.week}" class="${allQuotesExpanded ? 'block' : 'hidden'} text-[11px] text-slate-700 font-serif mt-1.5 p-2 bg-sky-50 rounded-lg border border-sky-200">
+                ${w.quote}
+              </p>
+            </div>
+          </td>
+          ${studentCellsHtml}
+          <td class="p-3 text-center whitespace-nowrap">
+            <button onclick="toggleWeekAllRecited(${w.week})" 
+              class="px-2.5 py-1 bg-white hover:bg-sky-50 text-sky-800 border border-sky-200 rounded-lg text-[11px] font-medium transition shadow-2xs">
+              ${allRecitedThisWeek ? '全部重設' : '⚡ 全員通過'}
+            </button>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function toggleReciteMatrix(studentId, week) {
+      const rec = getWeekRecord(studentId, week);
+      rec.recited = !rec.recited;
+      updateCompletionRanks();
+      saveState();
+      renderReciteMatrix();
+      
+      const student = appState.students.find(s => s.id === studentId);
+      const totalRecited = getRecitedCount(studentId);
+      
+      if (rec.recited) {
+        if (totalRecited === 20) {
+          const rankPos = appState.completionRanks.indexOf(studentId) + 1;
+          showModal(
+            '榮耀登頂！全文背誦大滿貫',
+            `太厲害了！${student.name} 已圓滿背誦完成《弟子規》全部 20 週口訣！名列全班第 ${rankPos} 位率先登頂的傳奇小君子！`,
+            '🏆'
+          );
+        } else {
+          showToast(`已認證【${student.name}】第 ${week} 週口訣背誦通過！目前已通過 ${totalRecited}/20 週`, 'success');
+        }
+      } else {
+        showToast(`已取消【${student.name}】第 ${week} 週背誦認證`, 'info');
+      }
+    }
+
+    function toggleWeekAllRecited(week) {
+      let anyUnrecited = false;
+      appState.students.forEach(s => {
+        if (!getWeekRecord(s.id, week).recited) anyUnrecited = true;
+      });
+
+      appState.students.forEach(s => {
+        const rec = getWeekRecord(s.id, week);
+        rec.recited = anyUnrecited;
+      });
+
+      updateCompletionRanks();
+      saveState();
+      renderReciteMatrix();
+      showToast(anyUnrecited ? `已將第 ${week} 週設定為全員背誦通過！⭐` : `已重設第 ${week} 週背誦狀態`, 'success');
+    }
+
+    function toggleSingleQuote(week) {
+      const el = document.getElementById(`recite-quote-full-${week}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function expandAllReciteQuotes() {
+      allQuotesExpanded = !allQuotesExpanded;
+      DI_ZI_GUI_WEEKS.forEach(w => {
+        const el = document.getElementById(`recite-quote-full-${w.week}`);
+        if (el) {
+          if (allQuotesExpanded) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        }
+      });
+      showToast(allQuotesExpanded ? '已展開全部 20 週口訣原文' : '已收起口訣原文', 'info');
+    }
+
+    // 修正問題 3：獨立切換事件處理，更新全域變數後重繪畫面
+    function onLogbookStudentChange(val) {
+      currentLogbookStudentId = Number(val);
+      renderLogbook();
+    }
+
+    function onLogbookWeekChange(val) {
+      currentSelectedWeek = Number(val);
+      renderLogbook();
+    }
+
+    function onBridgeWeekChange(val) {
+      currentSelectedWeek = Number(val);
+      renderBridge();
+    }
+
+    function changeWeek(delta) {
+      let nextW = currentSelectedWeek + delta;
+      if (nextW < 1) nextW = 1;
+      if (nextW > 20) nextW = 20;
+      currentSelectedWeek = nextW;
+      renderLogbook();
+    }
+
+    function renderLogbook() {
+      const studentSelect = document.getElementById('logbook-student-select');
+      if (studentSelect) {
+        studentSelect.innerHTML = '';
+        appState.students.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s.id;
+          opt.textContent = s.name;
+          if (s.id === currentLogbookStudentId) opt.selected = true;
+          studentSelect.appendChild(opt);
+        });
+        studentSelect.value = currentLogbookStudentId;
+      }
+
+      const weekSelect = document.getElementById('logbook-week-select');
+      if (weekSelect) {
+        weekSelect.innerHTML = '';
+        DI_ZI_GUI_WEEKS.forEach(w => {
+          const opt = document.createElement('option');
+          opt.value = w.week;
+          opt.textContent = `第 ${String(w.week).padStart(2, '0')} 週 ─ ${w.theme}`;
+          if (w.week === currentSelectedWeek) opt.selected = true;
+          weekSelect.appendChild(opt);
+        });
+        weekSelect.value = currentSelectedWeek;
+      }
+
+      const student = appState.students.find(s => s.id === currentLogbookStudentId) || appState.students[0];
+      const studentCoins = calculateStudentCoins(student.id);
+      const rank = getRankInfo(studentCoins);
+      const weekRec = getWeekRecord(student.id, currentSelectedWeek);
+      const recitedCount = getRecitedCount(student.id);
+      const stageInfo = getReciteStageInfo(recitedCount);
+      const compIndex = appState.completionRanks ? appState.completionRanks.indexOf(student.id) : -1;
+
+      // 橫幅呈現
+      const banner = document.getElementById('logbook-student-banner');
+      banner.innerHTML = `
+        <div class="flex items-center gap-3">
+          <div class="w-12 h-12 rounded-xl bg-white border border-sky-200 flex items-center justify-center text-2xl shadow-xs">
+            ${rank.badge}
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-bold text-sky-950 text-base">${student.name}</h3>
+              <span class="text-xs px-2.5 py-0.5 rounded-full border ${rank.bgBadge} font-bold">${rank.title}</span>
+              ${compIndex !== -1 ? `<span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 border border-amber-400 font-bold">🥇 登頂 No.${compIndex + 1}</span>` : ''}
+            </div>
+            <p class="text-xs text-sky-800 mt-0.5">航海階級里程碑：累計 ${studentCoins} 枚金幣 ｜ 背誦階段：${stageInfo.icon} ${stageInfo.title} (${recitedCount}/20週)</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          ${studentCoins >= 16 ? `
+            <div class="bg-white/80 border border-sky-200 px-3 py-1.5 rounded-lg text-xs flex items-center gap-2">
+              <span>🎟️ 順風避難卡:</span>
+              <button onclick="togglePerkUsed(${student.id}, 'shelter')" class="font-bold ${student.perksUsed?.shelter ? 'text-slate-400 line-through' : 'text-amber-700 hover:text-amber-800'}">
+                ${student.perksUsed?.shelter ? '已使用' : '可使用 (點擊使用)'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      const weekData = DI_ZI_GUI_WEEKS.find(w => w.week === currentSelectedWeek) || DI_ZI_GUI_WEEKS[0];
+      document.getElementById('logbook-badge').textContent = `週週修練卡 第 ${String(weekData.week).padStart(2, '0')} 週・篇章：${weekData.chapter}`;
+      document.getElementById('logbook-theme-title').textContent = `航海主題：${weekData.theme}`;
+      document.getElementById('logbook-quote').textContent = weekData.quote;
+      document.getElementById('logbook-goal').textContent = weekData.goal;
+
+      // 背誦按鈕
+      const reciteContainer = document.getElementById('recite-status-container');
+      reciteContainer.innerHTML = `
+        <button onclick="toggleRecite(${student.id}, ${currentSelectedWeek})" class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+          weekRec.recited 
+            ? 'bg-amber-400 text-slate-950 border-amber-300 shadow-sm' 
+            : 'bg-white hover:bg-sky-50 text-sky-900 border-sky-300'
+        }">
+          <span>${weekRec.recited ? '⭐ 已通過本週背誦' : '📖 點擊認證背誦通過'}</span>
+        </button>
+      `;
+
+      // 每日自主檢核
+      const dailyContainer = document.getElementById('daily-checklist-container');
+      dailyContainer.innerHTML = '';
+      weekData.days.forEach((dayInfo, dIdx) => {
+        const t1Idx = dIdx * 2;
+        const t2Idx = dIdx * 2 + 1;
+        const check1 = weekRec.checks[t1Idx] || false;
+        const check2 = weekRec.checks[t2Idx] || false;
+
+        const dayCard = document.createElement('div');
+        dayCard.className = 'bg-white rounded-xl p-3 border border-amber-200 shadow-xs flex flex-col justify-between gap-2.5';
+        dayCard.innerHTML = `
+          <div>
+            <div class="font-bold text-amber-950 text-xs border-b border-amber-100 pb-1 mb-2 flex items-center justify-between">
+              <span>${dayInfo.day}</span>
+              <span class="text-[10px] ${(check1 && check2) ? 'text-emerald-600 font-bold' : 'text-slate-400'}">${(check1 && check2) ? '✓ 全達成' : '自主實踐'}</span>
+            </div>
+            <div class="space-y-2">
+              <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer select-none">
+                <input type="checkbox" ${check1 ? 'checked' : ''} onchange="toggleCheckItem(${student.id}, ${currentSelectedWeek}, ${t1Idx}, this.checked)" class="mt-0.5 rounded text-amber-600 focus:ring-amber-500">
+                <span class="${check1 ? 'text-slate-900 font-medium' : 'text-slate-600'} leading-snug">${dayInfo.tasks[0]}</span>
+              </label>
+              <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer select-none">
+                <input type="checkbox" ${check2 ? 'checked' : ''} onchange="toggleCheckItem(${student.id}, ${currentSelectedWeek}, ${t2Idx}, this.checked)" class="mt-0.5 rounded text-amber-600 focus:ring-amber-500">
+                <span class="${check2 ? 'text-slate-900 font-medium' : 'text-slate-600'} leading-snug">${dayInfo.tasks[1]}</span>
+              </label>
+            </div>
+          </div>
+        `;
+        dailyContainer.appendChild(dayCard);
+      });
+
+      // 家長觀察
+      const radioGood = document.getElementById('parent-rating-good');
+      const radioPracticing = document.getElementById('parent-rating-practicing');
+      if (weekRec.parentRating === 'practicing') {
+        radioPracticing.checked = true;
+      } else {
+        radioGood.checked = true;
+      }
+      document.getElementById('parent-note-input').value = weekRec.parentNote || '';
+
+      // 計算自檢達標天數
+      let checkDaysCount = 0;
+      for (let d = 0; d < 5; d++) {
+        if (weekRec.checks[d * 2] && weekRec.checks[d * 2 + 1]) checkDaysCount++;
+      }
+
+      // 載入大船長核章與加碼資料
+      document.getElementById('logbook-check-base').checked = (weekRec.baseCoin >= 2);
+      document.getElementById('logbook-check-bonus').checked = (weekRec.bonusCoin >= 1);
+      document.getElementById('logbook-check-random').checked = (weekRec.randomCoin >= 1);
+
+      document.getElementById('logbook-bonus-reason').value = weekRec.bonusReason || '';
+      document.getElementById('logbook-random-reason').value = weekRec.randomReason || '';
+
+      // 狀態提示標籤
+      const baseStatusEl = document.getElementById('logbook-base-status');
+      if (weekRec.baseCoin >= 2) {
+        baseStatusEl.className = "text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        baseStatusEl.textContent = "已獲 2 枚";
+      } else {
+        baseStatusEl.className = "text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+        baseStatusEl.textContent = "未核發 (0枚)";
+      }
+
+      const bonusStatusEl = document.getElementById('logbook-bonus-status');
+      if (weekRec.bonusCoin >= 1) {
+        bonusStatusEl.className = "text-xs font-bold px-2 py-0.5 rounded-full bg-amber-200 text-amber-900";
+        bonusStatusEl.textContent = "已加碼 +1 枚";
+      } else {
+        bonusStatusEl.className = "text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+        bonusStatusEl.textContent = "未加碼";
+      }
+
+      const randomStatusEl = document.getElementById('logbook-random-status');
+      if (weekRec.randomCoin >= 1) {
+        randomStatusEl.className = "text-xs font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800";
+        randomStatusEl.textContent = "已加碼 +1 枚";
+      } else {
+        randomStatusEl.className = "text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600";
+        randomStatusEl.textContent = "未觸發";
+      }
+
+      // 大船長印章外觀
+      updateTeacherStampVisual(weekRec.teacherStamp);
+
+      // 自動判定提示
+      const autoCriteriaText = document.getElementById('logbook-auto-criteria-text');
+      const hasSigned = (weekRec.parentNote && weekRec.parentNote.trim().length > 0) || weekRec.parentRating === 'good';
+      const meetsCriteria = checkDaysCount >= 4 && hasSigned;
+      autoCriteriaText.innerHTML = `自主檢核達標：<b>${checkDaysCount}/5 天</b>（門檻 4 天）｜ 家長簽名認證：<b>${hasSigned ? '已確認' : '尚無'}</b> ➔ 系統評定：<span class="${meetsCriteria ? 'text-emerald-700 font-bold' : 'text-slate-500'}">${meetsCriteria ? '符合基本達標門檻' : '尚未達標'}</span>`;
+
+      const weekCoins = (Number(weekRec.baseCoin) || 0) + (Number(weekRec.bonusCoin) || 0) + (Number(weekRec.randomCoin) || 0);
+      document.getElementById('logbook-week-coins').textContent = `${weekCoins} 枚`;
+    }
+
+    function updateTeacherStampVisual(isStamped) {
+      const stampBtn = document.getElementById('teacher-stamp-btn');
+      const stampIcon = document.getElementById('teacher-stamp-icon');
+      const stampTitle = document.getElementById('teacher-stamp-title');
+      const stampSub = document.getElementById('teacher-stamp-subtitle');
+
+      if (isStamped) {
+        stampBtn.className = "group relative px-4 py-2 rounded-xl border-2 border-rose-500 bg-rose-50 text-rose-800 transition flex items-center gap-2 shadow-xs";
+        stampIcon.textContent = "💮";
+        stampTitle.textContent = "大船長核章：已核准";
+        stampTitle.className = "text-xs font-bold text-rose-900";
+        stampSub.textContent = "點擊可取消核章";
+        stampSub.className = "text-[10px] text-rose-700";
+      } else {
+        stampBtn.className = "group relative px-4 py-2 rounded-xl border-2 border-dashed border-sky-300 bg-white text-sky-950 hover:bg-sky-50 transition flex items-center gap-2";
+        stampIcon.textContent = "⭕";
+        stampTitle.textContent = "大船長核章欄";
+        stampTitle.className = "text-xs font-bold text-sky-950";
+        stampSub.textContent = "點擊加蓋電子核章";
+        stampSub.className = "text-[10px] text-slate-500";
+      }
+    }
+
+    function toggleTeacherStamp() {
+      const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
+      rec.teacherStamp = !rec.teacherStamp;
+      if (rec.teacherStamp && rec.baseCoin === 0) {
+        rec.baseCoin = 2;
+      }
+      saveState();
+      renderLogbook();
+      showToast(rec.teacherStamp ? '已加蓋大船長審核章！💮' : '已取消大船長核章', rec.teacherStamp ? 'success' : 'info');
+    }
+
+    function updateLogbookCoins() {
+      const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
+      const isBaseChecked = document.getElementById('logbook-check-base').checked;
+      const isBonusChecked = document.getElementById('logbook-check-bonus').checked;
+      const isRandomChecked = document.getElementById('logbook-check-random').checked;
+
+      rec.baseCoin = isBaseChecked ? 2 : 0;
+      rec.bonusCoin = isBonusChecked ? 1 : 0;
+      rec.randomCoin = isRandomChecked ? 1 : 0;
+
+      if (rec.baseCoin > 0 || rec.bonusCoin > 0) {
+        rec.teacherStamp = true;
+      }
+
+      saveState();
+      renderLogbook();
+      showToast('金幣核發已即時更新！🪙', 'success');
+    }
+
+    function saveLogbookBonusDetails() {
+      const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
+      rec.bonusReason = document.getElementById('logbook-bonus-reason').value.trim();
+      rec.randomReason = document.getElementById('logbook-random-reason').value.trim();
+      saveState();
+    }
+
+    function saveLogbookChanges() {
+      saveLogbookInputs();
+      saveLogbookBonusDetails();
+      updateCompletionRanks();
+      showToast('已成功儲存本日誌與所有審核紀錄！', 'success');
+      renderDashboard();
+    }
+
+    function toggleCheckItem(studentId, week, index, isChecked) {
+      const rec = getWeekRecord(studentId, week);
+      rec.checks[index] = isChecked;
+      saveState();
+      renderLogbook();
+    }
+
+    function toggleRecite(studentId, week) {
+      const rec = getWeekRecord(studentId, week);
+      rec.recited = !rec.recited;
+      updateCompletionRanks();
+      saveState();
+      renderLogbook();
+      showToast(rec.recited ? `已認證背誦第 ${week} 週口訣！🎉` : `已取消背誦標記`, rec.recited ? 'success' : 'info');
+    }
+
+    function togglePerkUsed(studentId, perkName) {
+      const student = appState.students.find(s => s.id === studentId);
+      if (!student.perksUsed) student.perksUsed = {};
+      student.perksUsed[perkName] = !student.perksUsed[perkName];
+      saveState();
+      renderLogbook();
+      showToast(student.perksUsed[perkName] ? '已標記特權卡為「已使用」' : '已恢復特權卡為「可使用」', 'info');
+    }
+
+    function saveLogbookInputs() {
+      const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
+      const isGood = document.getElementById('parent-rating-good').checked;
+      rec.parentRating = isGood ? 'good' : 'practicing';
+      rec.parentNote = document.getElementById('parent-note-input').value.trim();
+      saveState();
+    }
+
+    function renderBridge() {
+      const weekSelect = document.getElementById('bridge-week-select');
+      weekSelect.innerHTML = '';
+      DI_ZI_GUI_WEEKS.forEach(w => {
+        const opt = document.createElement('option');
+        opt.value = w.week;
+        opt.textContent = `第 ${String(w.week).padStart(2, '0')} 週 ─ ${w.theme}`;
+        if (w.week === currentSelectedWeek) opt.selected = true;
+        weekSelect.appendChild(opt);
+      });
+      weekSelect.value = currentSelectedWeek;
+
+      const tableBody = document.getElementById('bridge-table-body');
+      tableBody.innerHTML = '';
+
+      let allBaseAchieved = true;
+
+      appState.students.forEach(s => {
+        const rec = getWeekRecord(s.id, currentSelectedWeek);
+        
+        let checkDays = 0;
+        for (let d = 0; d < 5; d++) {
+          if (rec.checks[d * 2] && rec.checks[d * 2 + 1]) checkDays++;
+        }
+
+        if (rec.baseCoin < 2) allBaseAchieved = false;
+
+        const row = document.createElement('tr');
+        row.className = 'hover:bg-sky-50 transition';
+        row.innerHTML = `
+          <td class="p-3 font-bold text-sky-950 flex items-center gap-2">
+            <span>⛵</span> ${s.name}
+          </td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded ${checkDays >= 4 ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-slate-100 text-slate-700 border border-slate-200'} font-mono font-bold">
+              ${checkDays} / 5 天 ${checkDays >= 4 ? '✓' : ''}
+            </span>
+          </td>
+          <td class="p-3 text-slate-600 text-xs">
+            ${rec.parentNote ? `<span title="${rec.parentNote}" class="text-amber-800 font-medium">✓ 已回饋: ${rec.parentNote.substring(0, 10)}...</span>` : '<span class="text-slate-400">尚無回饋</span>'}
+          </td>
+          <td class="p-3 text-center">
+            <select id="bridge-base-${s.id}" class="bg-white text-sky-950 font-bold border border-sky-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
+              <option value="0" ${rec.baseCoin == 0 ? 'selected' : ''}>0 枚</option>
+              <option value="2" ${rec.baseCoin == 2 ? 'selected' : ''}>2 枚 (達標)</option>
+            </select>
+          </td>
+          <td class="p-3 text-center">
+            <select id="bridge-bonus-${s.id}" class="bg-white text-amber-900 font-bold border border-amber-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
+              <option value="0" ${rec.bonusCoin == 0 ? 'selected' : ''}>0 枚</option>
+              <option value="1" ${rec.bonusCoin == 1 ? 'selected' : ''}>+1 枚 (卓越)</option>
+            </select>
+          </td>
+          <td class="p-3 text-center">
+            <select id="bridge-random-${s.id}" class="bg-white text-emerald-900 font-bold border border-emerald-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
+              <option value="0" ${rec.randomCoin == 0 ? 'selected' : ''}>0 枚</option>
+              <option value="1" ${rec.randomCoin == 1 ? 'selected' : ''}>+1 枚 (助人/突破)</option>
+            </select>
+          </td>
+          <td class="p-3 text-center">
+            <label class="inline-flex items-center gap-1 cursor-pointer">
+              <input type="checkbox" id="bridge-recite-${s.id}" ${rec.recited ? 'checked' : ''} class="rounded text-amber-500 focus:ring-amber-400">
+              <span class="text-xs font-bold ${rec.recited ? 'text-amber-700' : 'text-slate-400'}">${rec.recited ? '已背熟' : '未完成'}</span>
+            </label>
+          </td>
+          <td class="p-3 text-right font-black text-amber-700 text-sm" id="bridge-subtotal-${s.id}">
+            ${(Number(rec.baseCoin) || 0) + (Number(rec.bonusCoin) || 0) + (Number(rec.randomCoin) || 0)} 枚
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+
+      const fullSailEl = document.getElementById('bridge-full-sail-indicator');
+      if (allBaseAchieved) {
+        fullSailEl.className = 'px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold flex items-center gap-1.5';
+        fullSailEl.innerHTML = `<span>⛵</span> 全員全員達標！本週觸發「順風滿帆」獲得 1 個神秘寶箱！`;
+      } else {
+        fullSailEl.className = 'px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-300 font-bold flex items-center gap-1.5';
+        fullSailEl.innerHTML = `<span>⏳</span> 目前尚未全員達標（可透過同舟共濟救援繩協助補上風帆）`;
+      }
+
+      const nameEditor = document.getElementById('student-name-editor');
+      nameEditor.innerHTML = '';
+      appState.students.forEach(s => {
+        const item = document.createElement('div');
+        item.className = 'flex items-center gap-2';
+        item.innerHTML = `
+          <span class="text-xs text-slate-600 font-bold w-12">${s.id}號:</span>
+          <input type="text" id="edit-student-name-${s.id}" value="${s.name}" class="bg-white border border-sky-300 text-slate-800 rounded px-2.5 py-1 text-xs w-full focus:ring-1 focus:ring-amber-400 outline-none">
+        `;
+        nameEditor.appendChild(item);
+      });
+    }
+
+    function quickApproveAll() {
+      appState.students.forEach(s => {
+        const rec = getWeekRecord(s.id, currentSelectedWeek);
+        rec.baseCoin = 2;
+        rec.teacherStamp = true;
+      });
+      saveState();
+      renderBridge();
+      showToast('已將全班 6 位船員設定為基本達標 (+2 枚)！', 'success');
+    }
+
+    function rescueRopeAction() {
+      showModal(
+        '同舟共濟救援繩',
+        '當週有船員卡關時，全班船員主動拋出救援繩（互助補位），可為船隻補上救援風帆，保住團隊全員達標獎勵！確定要為本週啟動救援風帆嗎？',
+        '🪢',
+        [
+          { label: '取消', primary: false },
+          { 
+            label: '確定拋出救援繩', 
+            primary: true, 
+            onClick: () => {
+              appState.students.forEach(s => {
+                const rec = getWeekRecord(s.id, currentSelectedWeek);
+                if (rec.baseCoin < 2) {
+                  rec.baseCoin = 2;
+                  rec.teacherStamp = true;
+                }
+              });
+              saveState();
+              renderBridge();
+              showToast('同舟共濟！已成功拋出救援繩，全員達標！', 'success');
+            } 
+          }
+        ]
+      );
+    }
+
+    function saveBridgeChanges() {
+      appState.students.forEach(s => {
+        const rec = getWeekRecord(s.id, currentSelectedWeek);
+        const baseEl = document.getElementById(`bridge-base-${s.id}`);
+        const bonusEl = document.getElementById(`bridge-bonus-${s.id}`);
+        const randomEl = document.getElementById(`bridge-random-${s.id}`);
+        const reciteEl = document.getElementById(`bridge-recite-${s.id}`);
+
+        if (baseEl) rec.baseCoin = Number(baseEl.value);
+        if (bonusEl) rec.bonusCoin = Number(bonusEl.value);
+        if (randomEl) rec.randomCoin = Number(randomEl.value);
+        if (reciteEl) rec.recited = reciteEl.checked;
+        if (rec.baseCoin > 0) rec.teacherStamp = true;
+      });
+
+      updateCompletionRanks();
+      saveState();
+      renderBridge();
+      showToast(`第 ${currentSelectedWeek} 週資料已成功結算並儲存！`, 'success');
+    }
+
+    function saveStudentNames() {
+      appState.students.forEach(s => {
+        const input = document.getElementById(`edit-student-name-${s.id}`);
+        if (input && input.value.trim()) {
+          s.name = input.value.trim();
+        }
+      });
+      saveState();
+      showToast('船員姓名已更新完畢！', 'success');
+      renderDashboard();
+    }
+
+    function exportDataJSON() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `三甲品格航海團_備份_${new Date().toISOString().slice(0,10)}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast('已成功匯出航海記錄備份檔！', 'success');
+    }
+
+    function importDataJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.students && imported.records) {
+            appState = imported;
+            if (!appState.completionRanks) appState.completionRanks = [];
+            saveState();
+            renderDashboard();
+            showToast('備份資料已成功匯入！', 'success');
+          } else {
+            showToast('檔案格式不正確，匯入失敗', 'warning');
+          }
+        } catch (err) {
+          showToast('JSON 讀取失敗，請確認檔案格式', 'warning');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function confirmResetData() {
+      showModal(
+        '危險操作：清除並重設資料',
+        '此動作將會清除這台電腦上的所有航海日誌、金幣與背誦紀錄，並回到初始狀態。確定要重設嗎？',
+        '⚠️',
+        [
+          { label: '取消', primary: false },
+          {
+            label: '確定重設',
+            primary: true,
+            onClick: () => {
+              localStorage.removeItem(STORAGE_KEY);
+              appState = createInitialState();
+              saveState();
+              renderDashboard();
+              showToast('資料已重設為初始範本', 'info');
+            }
+          }
+        ]
+      );
+    }
+
+    // 頁面加載完成後啟動首頁
+    window.addEventListener('DOMContentLoaded', () => {
+      renderDashboard();
+    });
+  </script>
+</body>
+</html>
