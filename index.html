@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>三甲品格航海團 ─ 弟子規品格航海日誌</title>
+  <title>三甲品格航海團 ─ 弟子規品格航海日誌 (雲端即時同步版)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -90,39 +90,67 @@
 </head>
 <body class="font-sans min-h-screen flex flex-col antialiased selection:bg-amber-200 selection:text-amber-900">
 
-  <header class="bg-white/85 backdrop-blur-md border-b border-sky-200 sticky top-0 z-40 px-4 py-3 shadow-xs">
+  <header class="bg-white/90 backdrop-blur-md border-b border-sky-200 sticky top-0 z-40 px-4 py-3 shadow-xs">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <!-- 標題與班級徽章 -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-300 to-amber-500 flex items-center justify-center text-slate-900 font-black shadow-md text-xl border border-white">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 via-amber-300 to-amber-500 flex items-center justify-center text-slate-900 font-black shadow-md text-xl border border-white shrink-0">
           ⚓
         </div>
         <div>
           <h1 class="text-sky-950 font-black text-lg md:text-xl tracking-wide flex items-center gap-2">
             三甲品格航海團
             <span class="text-xs px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 font-bold">三甲冒險號</span>
+            <!-- 雲端同步燈號 -->
+            <span id="cloud-sync-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-300 font-bold flex items-center gap-1" title="雲端連線狀態">
+              <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> 連線同步中...
+            </span>
           </h1>
-          <p class="text-sky-700 text-xs font-serif tracking-wider">《弟子規》生活修練・航海品格日誌</p>
+          <p class="text-sky-700 text-xs font-serif tracking-wider">《弟子規》生活修練・航海品格日誌（雲端即時連線）</p>
         </div>
       </div>
 
-      <!-- 導航選單切換按鈕 -->
-      <nav class="flex items-center flex-wrap gap-1.5 bg-sky-50 p-1.5 rounded-xl border border-sky-200 shadow-inner text-xs md:text-sm">
-        <button id="nav-dashboard" onclick="switchView('dashboard')" class="nav-btn px-3.5 py-1.5 rounded-lg font-bold transition flex items-center gap-1.5 text-slate-950 bg-amber-400 shadow-sm">
-          🗺️ 航海大廳 (全班地圖)
-        </button>
-        <button id="nav-recite" onclick="switchView('recite')" class="nav-btn px-3.5 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1.5">
-          📖 背誦總覽 (20週矩陣)
-        </button>
-        <button id="nav-logbook" onclick="switchView('logbook')" class="nav-btn px-3.5 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1.5">
-          📜 船員日誌 (個人檢核)
-        </button>
-        <button id="nav-bridge" onclick="switchView('bridge')" class="nav-btn px-3.5 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1.5">
-          🧭 大船長艦橋 (導師後台)
-        </button>
-      </nav>
+      <!-- 右側：導航選單與大船長管理切換 -->
+      <div class="flex items-center flex-wrap gap-2">
+        <nav class="flex items-center flex-wrap gap-1 bg-sky-50 p-1 rounded-xl border border-sky-200 shadow-inner text-xs md:text-sm">
+          <button id="nav-dashboard" onclick="switchView('dashboard')" class="nav-btn px-3 py-1.5 rounded-lg font-bold transition flex items-center gap-1 text-slate-950 bg-amber-400 shadow-sm">
+            🗺️ 航海大廳
+          </button>
+          <button id="nav-recite" onclick="switchView('recite')" class="nav-btn px-3 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1">
+            📖 背誦總覽
+          </button>
+          <button id="nav-logbook" onclick="switchView('logbook')" class="nav-btn px-3 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1">
+            📜 船員日誌
+          </button>
+          <button id="nav-bridge" onclick="switchView('bridge')" class="nav-btn px-3 py-1.5 rounded-lg font-medium text-sky-800 hover:bg-white hover:shadow-sm transition flex items-center gap-1">
+            🧭 大船長艦橋
+          </button>
+        </nav>
+
+        <!-- 管理權限登入按鈕 -->
+        <div id="admin-auth-container" class="flex items-center">
+          <button id="admin-login-btn" onclick="openAdminLoginModal()" class="px-3 py-1.5 bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5 border border-sky-400">
+            <span>🔒</span> 大船長登入
+          </button>
+          <div id="admin-logged-box" class="hidden items-center gap-1.5 bg-emerald-50 border border-emerald-300 text-emerald-900 px-3 py-1.5 rounded-xl text-xs font-bold shadow-2xs">
+            <span>🧑‍✈️ 船長已連線</span>
+            <button onclick="handleAdminLogout()" class="text-[11px] text-rose-600 hover:text-rose-800 font-bold underline ml-1">登出</button>
+          </div>
+        </div>
+      </div>
     </div>
   </header>
+
+  <!-- 頂部權限提示橫條 (非管理者時顯示) -->
+  <div id="readonly-notice-banner" class="bg-sky-100/90 border-b border-sky-300/80 px-4 py-1.5 text-xs text-sky-900 flex items-center justify-between">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-sm">👁️</span>
+        <span><b>【線上公開瀏覽模式】</b> 目前為學生與家長查閱狀態。若大船長需核發金幣、背誦認證或批改日誌，請點選右上角「大船長登入」。</span>
+      </div>
+      <button onclick="openAdminLoginModal()" class="font-bold underline text-sky-950 hover:text-amber-700 text-xs shrink-0 ml-2">立即登入管理</button>
+    </div>
+  </div>
 
   <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 flex flex-col gap-6">
 
@@ -134,7 +162,7 @@
         <div class="relative z-10 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
           <div>
             <div class="flex items-center gap-2 text-amber-300 text-xs md:text-sm font-bold tracking-wider uppercase mb-1">
-              <span>🌊 航行航程實時通報</span>
+              <span>🌊 航行航程實時雲端通報</span>
               <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
             </div>
             <h2 class="text-2xl md:text-3xl font-black font-serif tracking-tight text-white mb-2 drop-shadow-sm">
@@ -277,11 +305,11 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-sky-200">
           <div class="flex items-center gap-2">
             <span class="text-base">📋</span>
-            <span class="font-bold text-sm text-sky-950">背誦認證表格（點擊格位按鈕即時切換）</span>
+            <span class="font-bold text-sm text-sky-950">背誦認證表格（大船長點擊即時線上切換認證）</span>
           </div>
           <div class="flex items-center gap-3 text-xs text-slate-600">
-            <span class="flex items-center gap-1"><span class="w-5 h-5 rounded-md bg-amber-400 inline-flex items-center justify-center text-slate-950 font-bold text-[10px] border border-amber-500">⭐</span> 金星：已背熟通關</span>
-            <span class="flex items-center gap-1"><span class="w-5 h-5 rounded-md bg-sky-50 inline-flex items-center justify-center text-sky-800 font-bold text-[10px] border border-sky-200">○</span> 圓圈：練習挑戰中</span>
+            <span class="flex items-center gap-1"><span class="w-6 h-6 rounded-lg bg-amber-400 inline-flex items-center justify-center text-slate-950 font-bold text-xs border border-amber-500 shadow-xs">⭐</span> 金星：已背熟通關</span>
+            <span class="flex items-center gap-1"><span class="w-6 h-6 rounded-lg bg-sky-50 inline-flex items-center justify-center text-sky-800 font-bold text-xs border border-sky-200">○</span> 圓圈：練習挑戰中</span>
           </div>
         </div>
 
@@ -406,29 +434,31 @@
 
           <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 text-xs font-medium">
             <label class="flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-lg border border-amber-200 hover:border-amber-400">
-              <input type="radio" name="parent_rating" id="parent-rating-good" value="good" onchange="saveLogbookInputs()" class="text-amber-600 focus:ring-amber-500">
+              <input type="radio" name="parent_rating" id="parent-rating-good" value="good" onchange="saveLogbookInputsLive()" class="text-amber-600 focus:ring-amber-500">
               <span>🌟 本週在常規與生活態度上有良好表現！</span>
             </label>
             <label class="flex items-center gap-2 cursor-pointer bg-white px-3 py-2 rounded-lg border border-amber-200 hover:border-amber-400">
-              <input type="radio" name="parent_rating" id="parent-rating-practicing" value="practicing" onchange="saveLogbookInputs()" class="text-amber-600 focus:ring-amber-500">
+              <input type="radio" name="parent_rating" id="parent-rating-practicing" value="practicing" onchange="saveLogbookInputsLive()" class="text-amber-600 focus:ring-amber-500">
               <span>🌱 仍在練習中，繼續加油！</span>
             </label>
           </div>
 
           <div class="flex flex-col gap-1 text-xs">
             <label class="text-slate-600 font-medium">家長具體回饋 / 簽名備註：</label>
-            <input type="text" id="parent-note-input" onblur="saveLogbookInputs()" placeholder="寫下對孩子的具體正面肯定或簽名（如：媽媽已簽名，生活習慣很棒！）" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <input type="text" id="parent-note-input" onblur="saveLogbookInputsLive()" placeholder="寫下對孩子的具體正面肯定或簽名（如：媽媽已簽名，生活習慣很棒！）" class="w-full bg-white border border-amber-300 rounded-lg px-3 py-2 text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500">
           </div>
         </div>
 
         <!-- 船員日誌專屬：大船長核章、卓越加碼與金幣發放欄 -->
-        <div class="bg-gradient-to-br from-sky-50 to-amber-50/60 border-2 border-sky-300 rounded-2xl p-5 flex flex-col gap-4 shadow-sm">
+        <div class="bg-gradient-to-br from-sky-50 to-amber-50/60 border-2 border-sky-300 rounded-2xl p-5 flex flex-col gap-4 shadow-sm relative">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sky-200 pb-3">
             <div class="flex items-center gap-2">
               <span class="text-xl">🪙</span>
               <h4 class="font-serif font-black text-sky-950 text-base">【大船長核章與金幣獎勵發放欄】</h4>
             </div>
-            <span class="text-xs text-sky-800 font-medium">導師可於此直接檢視核算並給予加碼認證</span>
+            <span class="text-xs text-sky-800 font-medium flex items-center gap-1">
+              <span id="logbook-admin-lock-tag" class="text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300">🔒 僅大船長可核發</span>
+            </span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -449,7 +479,7 @@
                 </p>
               </div>
               <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-slate-100 text-xs font-bold text-sky-900">
-                <input type="checkbox" id="logbook-check-base" onchange="updateLogbookCoins()" class="rounded text-sky-600 focus:ring-sky-500">
+                <input type="checkbox" id="logbook-check-base" onchange="updateLogbookCoins()" class="rounded text-sky-600 focus:ring-sky-500 admin-controlled-input">
                 <span>核發基本達標 2 枚金幣</span>
               </label>
             </div>
@@ -468,10 +498,10 @@
                 <p class="text-[11px] text-slate-600 leading-relaxed mb-2">
                   生活實踐特別到位，或獲家長寫下具體正面評語者。
                 </p>
-                <input type="text" id="logbook-bonus-reason" onblur="saveLogbookBonusDetails()" placeholder="加碼原因（例：用餐儀態優秀、家長讚許）" class="w-full bg-amber-50/50 border border-amber-200 rounded px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-amber-500 mb-2">
+                <input type="text" id="logbook-bonus-reason" onblur="saveLogbookBonusDetails()" placeholder="加碼原因（例：用餐儀態優秀、家長讚許）" class="w-full bg-amber-50/50 border border-amber-200 rounded px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-amber-500 mb-2 admin-controlled-input">
               </div>
               <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-slate-100 text-xs font-bold text-amber-900">
-                <input type="checkbox" id="logbook-check-bonus" onchange="updateLogbookCoins()" class="rounded text-amber-600 focus:ring-amber-500">
+                <input type="checkbox" id="logbook-check-bonus" onchange="updateLogbookCoins()" class="rounded text-amber-600 focus:ring-amber-500 admin-controlled-input">
                 <span>加發卓越加碼 1 枚金幣</span>
               </label>
             </div>
@@ -490,10 +520,10 @@
                 <p class="text-[11px] text-slate-600 leading-relaxed mb-2">
                   樂於助人/守護夥伴，或突破風浪弱點連續3天徹底改善者。
                 </p>
-                <input type="text" id="logbook-random-reason" onblur="saveLogbookBonusDetails()" placeholder="事蹟紀錄（例：主動扶送受傷同學、整理圖書）" class="w-full bg-emerald-50/50 border border-emerald-200 rounded px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-emerald-500 mb-2">
+                <input type="text" id="logbook-random-reason" onblur="saveLogbookBonusDetails()" placeholder="事蹟紀錄（例：主動扶送受傷同學、整理圖書）" class="w-full bg-emerald-50/50 border border-emerald-200 rounded px-2.5 py-1 text-xs text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-emerald-500 mb-2 admin-controlled-input">
               </div>
               <label class="flex items-center gap-2 cursor-pointer pt-2 border-t border-slate-100 text-xs font-bold text-emerald-900">
-                <input type="checkbox" id="logbook-check-random" onchange="updateLogbookCoins()" class="rounded text-emerald-600 focus:ring-emerald-500">
+                <input type="checkbox" id="logbook-check-random" onchange="updateLogbookCoins()" class="rounded text-emerald-600 focus:ring-emerald-500 admin-controlled-input">
                 <span>觸發任務加發 1 枚金幣</span>
               </label>
             </div>
@@ -521,8 +551,8 @@
                 <span class="text-xs text-slate-500 block">本週獲得航海金幣總數</span>
                 <span id="logbook-week-coins" class="text-2xl font-black text-amber-600">0 枚</span>
               </div>
-              <button onclick="saveLogbookChanges()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-sm">
-                💾 儲存本日誌核發
+              <button onclick="saveLogbookChanges()" class="px-4 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow-sm admin-controlled-btn">
+                ☁️ 儲存並同步至雲端
               </button>
             </div>
           </div>
@@ -538,10 +568,10 @@
       <div class="ocean-glass-light rounded-2xl p-5 shadow-sm flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <h2 class="text-xl font-bold font-serif text-sky-950 flex items-center gap-2">
-            <span>🧭</span> 大船長管理艦橋 (每週批改與系統設定)
+            <span>🧭</span> 大船長管理艦橋 (每週線上批改與系統設定)
           </h2>
           <p class="text-xs text-slate-600 mt-1">
-            週五一覽快速核章、發放基本與卓越加碼金幣、勾選背誦認證與資料備份
+            週五一覽快速核章、發放基本與卓越加碼金幣、勾選背誦認證，修改後即時同步全班
           </p>
         </div>
 
@@ -567,10 +597,10 @@
           </div>
 
           <div class="flex items-center gap-2">
-            <button onclick="rescueRopeAction()" class="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-lg text-xs font-bold transition flex items-center gap-1 border border-sky-300 shadow-xs">
+            <button onclick="rescueRopeAction()" class="px-3 py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 rounded-lg text-xs font-bold transition flex items-center gap-1 border border-sky-300 shadow-xs admin-controlled-btn">
               🪢 拋出「同舟共濟救援繩」
             </button>
-            <button onclick="quickApproveAll()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs">
+            <button onclick="quickApproveAll()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-xs admin-controlled-btn">
               ⚡ 一鍵全員基本達標 (+2枚)
             </button>
           </div>
@@ -604,13 +634,13 @@
               順風滿帆檢驗中...
             </span>
           </div>
-          <button onclick="saveBridgeChanges()" class="px-6 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-sm shadow transition flex items-center gap-2">
-            💾 儲存並更新全班航行資料
+          <button onclick="saveBridgeChanges()" class="px-6 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl text-sm shadow transition flex items-center gap-2 admin-controlled-btn">
+            ☁️ 儲存並線上同步全班航行資料
           </button>
         </div>
       </div>
 
-      <!-- 船員姓名修改與資料備份管理 -->
+      <!-- 船員姓名修改與管理密碼設定 -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
         <!-- 船員姓名設定卡 -->
         <div class="ocean-glass-light rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
@@ -621,37 +651,68 @@
           <div class="grid grid-cols-2 gap-2" id="student-name-editor">
             <!-- JS 動態填入 6 個輸入框 -->
           </div>
-          <button onclick="saveStudentNames()" class="mt-2 w-full py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 rounded-lg text-xs font-bold transition">
-            更新學生姓名清單
+          <button onclick="saveStudentNames()" class="mt-2 w-full py-1.5 bg-sky-100 hover:bg-sky-200 text-sky-900 border border-sky-300 rounded-lg text-xs font-bold transition admin-controlled-btn">
+            更新學生姓名並線上同步
           </button>
         </div>
 
-        <!-- 資料備份與還原 -->
+        <!-- 管理密碼設定與手動備份 -->
         <div class="ocean-glass-light rounded-2xl p-5 flex flex-col gap-3 shadow-sm">
           <h3 class="font-bold text-sm text-sky-950 flex items-center gap-2">
-            <span>💾</span> 資料備份與安全性管理
+            <span>🔑</span> 大船長管理密碼與資料安全
           </h3>
           <p class="text-xs text-slate-600">
-            所有航行日誌與點數記錄皆保存在本機瀏覽器中。建議定期匯出 JSON 備份檔，或在新電腦上匯入還原！
+            所有資料已透過雲端 Firestore 即時雙向同步。為保護核分權限，建議設定專屬的大船長管理密碼：
           </p>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <button onclick="exportDataJSON()" class="flex-1 py-2 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg text-xs font-bold text-emerald-800 transition flex items-center justify-center gap-1.5">
-              📥 匯出備份檔 (JSON)
+          <div class="flex items-center gap-2">
+            <input type="password" id="new-admin-pin" placeholder="設定新的大船長密碼" class="bg-white border border-sky-300 rounded-lg px-3 py-1.5 text-xs text-slate-800 flex-1 outline-none focus:ring-1 focus:ring-amber-400">
+            <button onclick="updateAdminPasscode()" class="px-3.5 py-1.5 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-lg text-xs font-bold transition shadow-xs admin-controlled-btn">
+              變更密碼
             </button>
-            <label class="flex-1 py-2 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg text-xs font-bold text-sky-900 transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
-              📤 匯入備份檔
-              <input type="file" id="import-file-input" onchange="importDataJSON(event)" class="hidden" accept=".json">
-            </label>
           </div>
-          <button onclick="confirmResetData()" class="mt-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg text-xs font-medium transition">
-            ⚠️ 清除所有記錄並重設為初始範本
-          </button>
+          <div class="border-t border-sky-100 pt-2 mt-2">
+            <span class="text-xs text-slate-500 font-bold block mb-1">離線檔案備份：</span>
+            <div class="flex gap-2">
+              <button onclick="exportDataJSON()" class="flex-1 py-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 rounded-lg text-xs font-bold text-emerald-800 transition">
+                📥 匯出 JSON 備份檔
+              </button>
+              <label class="flex-1 py-1.5 bg-sky-50 hover:bg-sky-100 border border-sky-300 rounded-lg text-xs font-bold text-sky-900 transition cursor-pointer text-center">
+                📤 匯入備份檔
+                <input type="file" id="import-file-input" onchange="importDataJSON(event)" class="hidden" accept=".json">
+              </label>
+            </div>
+          </div>
         </div>
       </div>
 
     </section>
 
   </main>
+
+  <!-- 大船長登入彈窗 (Modal Dialog) -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="ocean-glass-light rounded-2xl max-w-sm w-full p-6 text-slate-900 shadow-2xl flex flex-col gap-4 border border-sky-300">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-400 flex items-center justify-center text-xl shadow-xs">⚓</div>
+        <div>
+          <h4 class="font-serif font-black text-lg text-sky-950">大船長身份登入</h4>
+          <p class="text-[11px] text-slate-600">驗證身分後解鎖線上批改與金幣核發權限</p>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-bold text-sky-900 mb-1">請輸入大船長管理密碼：</label>
+        <input type="password" id="admin-password-input" placeholder="請輸入管理密碼" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2 border-t border-sky-200">
+        <button onclick="closeAdminLoginModal()" class="px-4 py-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-xs rounded-xl transition border border-sky-300">
+          取消
+        </button>
+        <button onclick="handleAdminLogin()" class="px-5 py-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs rounded-xl transition shadow">
+          驗證登入
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- 自訂通知 Toast -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -968,10 +1029,9 @@
       { id: 5, name: "終極站 品格黃金寶藏島", reqCoins: 260, reqChests: 15, reward: "【三甲冒險號：戶外探索野餐日】", desc: "全員登陸寶藏島！到校園草皮野餐，或由船長帶領特別體驗活動。" }
     ];
 
-    const STORAGE_KEY = 'CHARACTER_VOYAGE_DATA_V3_LIGHT';
-
     function createInitialState() {
       return {
+        adminPasscode: 'Rccbok6869',
         students: [
           { id: 1, name: "船員 1 號", perksUsed: {}, completedAt: null },
           { id: 2, name: "船員 2 號", perksUsed: {}, completedAt: null },
@@ -987,32 +1047,215 @@
       };
     }
 
-    let appState = loadState();
+    let appState = createInitialState();
     let currentActiveView = 'dashboard';
     let currentLogbookStudentId = 1;
     let currentSelectedWeek = 1;
     let allQuotesExpanded = false;
+    let isAdminAuthenticated = false; // 是否已通過大船長登入
 
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!parsed.completionRanks) parsed.completionRanks = [];
-          return parsed;
+    // Firebase 引用變數
+    let firebaseDb = null;
+    let firebaseAuth = null;
+    let dataDocRef = null;
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'char-voyage-prod';
+    
+    // 初始化 Firebase 配置（已代入專屬 character-voyage 專案金鑰）
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : {
+          apiKey: "AIzaSyBZhIxMyj-99UM9X6_T-TdpgSexzBNle-Y",
+          authDomain: "character-voyage.firebaseapp.com",
+          projectId: "character-voyage",
+          storageBucket: "character-voyage.firebasestorage.app",
+          messagingSenderId: "341281484750",
+          appId: "1:341281484750:web:f1b4ea77eddb9e5251c59f",
+          measurementId: "G-FYL97QS111"
+        };
+
+    // 啟動 Firebase 連線
+    try {
+      if (firebaseConfig && firebaseConfig.apiKey) {
+        const app = initializeApp(firebaseConfig);
+        firebaseAuth = getAuth(app);
+        firebaseDb = getFirestore(app);
+
+        // 先行驗證 Token，遵守 RULE 3
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          await signInWithCustomToken(firebaseAuth, __initial_auth_token);
+        } else {
+          await signInAnonymously(firebaseAuth);
         }
-      } catch (e) {
-        console.error("Failed to load local storage:", e);
+
+        // 指定公共資料路徑，嚴格遵守 RULE 1: /artifacts/{appId}/public/data/{collectionName}/{docId}
+        dataDocRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'class_voyage', 'main_record');
+
+        // 綁定即時監聽器 onSnapshot，遵守 RULE 2 (無複雜查詢) 與錯誤回呼
+        onSnapshot(dataDocRef, (docSnap) => {
+          if (docSnap.exists()) {
+            const cloudData = docSnap.data();
+            if (cloudData && cloudData.students && cloudData.records) {
+              // 混合本地管理員密碼以防覆蓋
+              const currentPass = appState.adminPasscode || 'Rccbok6869';
+              appState = cloudData;
+              if (!appState.adminPasscode) appState.adminPasscode = currentPass;
+              if (!appState.completionRanks) appState.completionRanks = [];
+
+              updateSyncBadge('synced');
+              renderCurrentView();
+            }
+          } else {
+            // 雲端首次無資料，自動將初始範本推送至雲端
+            saveStateToCloud(true);
+          }
+        }, (error) => {
+          console.error("Firebase 即時監聽失敗:", error);
+          updateSyncBadge('error');
+        });
+
+      } else {
+        console.warn("未提供 __firebase_config，使用本機記憶體模式運作");
+        updateSyncBadge('local');
       }
-      return createInitialState();
+    } catch (err) {
+      console.error("Firebase 初始化失敗，降級為本機模式:", err);
+      updateSyncBadge('local');
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.error("Failed to save to local storage:", e);
+    // 雲端同步儲存方法
+    window.syncToCloud = async function(silent = false) {
+      if (!dataDocRef || !firebaseAuth || !firebaseAuth.currentUser) {
+        if (!silent) showToast('本機變更已暫存（離線或免連線模式）', 'info');
+        return;
       }
+      try {
+        updateSyncBadge('saving');
+        await setDoc(dataDocRef, appState, { merge: true });
+        updateSyncBadge('synced');
+        if (!silent) showToast('已即時同步更新至全班雲端！☁️', 'success');
+      } catch (err) {
+        console.error("寫入雲端 Firestore 失敗:", err);
+        updateSyncBadge('error');
+        if (!silent) showToast('雲端同步失敗，請確認網路連線', 'warning');
+      }
+    };
+
+    window.saveStateToCloud = window.syncToCloud;
+  </script>
+
+  <script>
+    function updateSyncBadge(status) {
+      const badge = document.getElementById('cloud-sync-badge');
+      if (!badge) return;
+      if (status === 'synced') {
+        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold flex items-center gap-1";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 雲端連線同步`;
+      } else if (status === 'saving') {
+        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold flex items-center gap-1";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-spin"></span> 同步傳輸中...`;
+      } else if (status === 'local') {
+        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 font-bold flex items-center gap-1";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500"></span> 本地展示運行`;
+      } else {
+        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 font-bold flex items-center gap-1";
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> 連線稍後重試`;
+      }
+    }
+
+    function checkAdminAuth() {
+      if (!isAdminAuthenticated) {
+        showModal(
+          '需要大船長權限',
+          '目前處於線上瀏覽模式。如需批改、核發金幣或更新紀錄，請點選右上角「大船長登入」輸入管理密碼。',
+          '🔒',
+          [
+            { label: '取消', primary: false },
+            { label: '立即登入', primary: true, onClick: openAdminLoginModal }
+          ]
+        );
+        return false;
+      }
+      return true;
+    }
+
+    function openAdminLoginModal() {
+      document.getElementById('admin-password-input').value = '';
+      document.getElementById('admin-login-modal').classList.remove('hidden');
+      document.getElementById('admin-login-modal').classList.add('flex');
+      setTimeout(() => document.getElementById('admin-password-input').focus(), 100);
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById('admin-login-modal').classList.add('hidden');
+      document.getElementById('admin-login-modal').classList.remove('flex');
+    }
+
+    function handleAdminLogin() {
+      const input = document.getElementById('admin-password-input').value.trim();
+      const currentPass = appState.adminPasscode || 'Rccbok6869';
+      if (input === currentPass) {
+        isAdminAuthenticated = true;
+        closeAdminLoginModal();
+        updateAdminUI();
+        showToast('大船長登入成功！已解鎖線上核發與批改權限 ⚓', 'success');
+        renderCurrentView();
+      } else {
+        showToast('管理密碼不正確，請重新確認！', 'warning');
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminAuthenticated = false;
+      updateAdminUI();
+      showToast('已切換為純瀏覽模式', 'info');
+      renderCurrentView();
+    }
+
+    function updateAdminUI() {
+      const loginBtn = document.getElementById('admin-login-btn');
+      const loggedBox = document.getElementById('admin-logged-box');
+      const noticeBanner = document.getElementById('readonly-notice-banner');
+      const lockTag = document.getElementById('logbook-admin-lock-tag');
+
+      if (isAdminAuthenticated) {
+        loginBtn.classList.add('hidden');
+        loggedBox.classList.remove('hidden');
+        loggedBox.classList.add('flex');
+        if (noticeBanner) noticeBanner.classList.add('hidden');
+        if (lockTag) {
+          lockTag.textContent = "🔓 大船長權限：可直接核章核發";
+          lockTag.className = "text-xs font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900 border border-emerald-300";
+        }
+      } else {
+        loginBtn.classList.remove('hidden');
+        loggedBox.classList.add('hidden');
+        loggedBox.classList.remove('flex');
+        if (noticeBanner) noticeBanner.classList.remove('hidden');
+        if (lockTag) {
+          lockTag.textContent = "🔒 僅大船長可核發";
+          lockTag.className = "text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300";
+        }
+      }
+    }
+
+    function updateAdminPasscode() {
+      if (!checkAdminAuth()) return;
+      const newPin = document.getElementById('new-admin-pin').value.trim();
+      if (!newPin || newPin.length < 4) {
+        showToast('請輸入至少 4 碼的管理密碼', 'warning');
+        return;
+      }
+      appState.adminPasscode = newPin;
+      document.getElementById('new-admin-pin').value = '';
+      if (window.syncToCloud) window.syncToCloud(true);
+      showToast('大船長管理密碼已成功變更並線上同步！', 'success');
     }
 
     function getWeekRecord(studentId, week) {
@@ -1101,7 +1344,6 @@
           }
         }
       });
-      saveState();
     }
 
     function calculateClassTotalCoins() {
@@ -1199,12 +1441,19 @@
         activeViewEl.classList.add('flex');
       }
 
-      if (viewName === 'dashboard') renderDashboard();
-      if (viewName === 'recite') renderReciteMatrix();
-      if (viewName === 'logbook') renderLogbook();
-      if (viewName === 'bridge') renderBridge();
+      renderCurrentView();
     }
 
+    function renderCurrentView() {
+      if (currentActiveView === 'dashboard') renderDashboard();
+      if (currentActiveView === 'recite') renderReciteMatrix();
+      if (currentActiveView === 'logbook') renderLogbook();
+      if (currentActiveView === 'bridge') renderBridge();
+    }
+
+    /* ==========================================================================
+       視圖 1：航海大廳 (全班地圖與 6 位船員卡)
+       ========================================================================== */
     function renderDashboard() {
       const classCoins = calculateClassTotalCoins();
       const classChests = calculateTotalMysteryChests();
@@ -1252,7 +1501,7 @@
         milestonesContainer.appendChild(card);
       });
 
-      // 修正問題 1：全面採用 p-5 md:p-6 與良好邊距排版，防止圖標和文字貼齊外框
+      // 嚴格落實充足內距 p-5 md:p-6
       const crewContainer = document.getElementById('crew-cards-container');
       crewContainer.innerHTML = '';
       appState.students.forEach(s => {
@@ -1322,10 +1571,13 @@
       });
     }
 
+    /* ==========================================================================
+       視圖 2：20週背誦總覽與登頂紀錄
+       ========================================================================== */
     function renderReciteMatrix() {
       updateCompletionRanks();
 
-      // 渲染登頂名人堂
+      // 登頂名人堂
       const fameList = document.getElementById('hall-of-fame-list');
       fameList.innerHTML = '';
       if (!appState.completionRanks || appState.completionRanks.length === 0) {
@@ -1341,7 +1593,7 @@
         });
       }
 
-      // 更新 6 位船員各自的小型背誦進度卡
+      // 6 位船員各自的小型背誦進度卡
       const statsContainer = document.getElementById('recite-crew-stats');
       statsContainer.innerHTML = '';
       appState.students.forEach(s => {
@@ -1377,7 +1629,7 @@
         statsContainer.appendChild(card);
       });
 
-      // 更新表頭
+      // 表頭
       appState.students.forEach((s, idx) => {
         const th = document.getElementById(`recite-th-${idx + 1}`);
         const count = getRecitedCount(s.id);
@@ -1392,7 +1644,7 @@
         }
       });
 
-      // 修正問題 2：移除「練習中」與「已通過」文字，改為純圖示按鈕 (⭐ / ○)
+      // 嚴格落實只保留純符號按鈕 (⭐ / ○)
       const tbody = document.getElementById('recite-matrix-tbody');
       tbody.innerHTML = '';
 
@@ -1458,10 +1710,11 @@
     }
 
     function toggleReciteMatrix(studentId, week) {
+      if (!checkAdminAuth()) return;
       const rec = getWeekRecord(studentId, week);
       rec.recited = !rec.recited;
       updateCompletionRanks();
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderReciteMatrix();
       
       const student = appState.students.find(s => s.id === studentId);
@@ -1484,6 +1737,7 @@
     }
 
     function toggleWeekAllRecited(week) {
+      if (!checkAdminAuth()) return;
       let anyUnrecited = false;
       appState.students.forEach(s => {
         if (!getWeekRecord(s.id, week).recited) anyUnrecited = true;
@@ -1495,7 +1749,7 @@
       });
 
       updateCompletionRanks();
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderReciteMatrix();
       showToast(anyUnrecited ? `已將第 ${week} 週設定為全員背誦通過！⭐` : `已重設第 ${week} 週背誦狀態`, 'success');
     }
@@ -1517,7 +1771,9 @@
       showToast(allQuotesExpanded ? '已展開全部 20 週口訣原文' : '已收起口訣原文', 'info');
     }
 
-    // 修正問題 3：獨立切換事件處理，更新全域變數後重繪畫面
+    /* ==========================================================================
+       視圖 3：船員日誌 (學生與週次切換良好運作)
+       ========================================================================== */
     function onLogbookStudentChange(val) {
       currentLogbookStudentId = Number(val);
       renderLogbook();
@@ -1718,6 +1974,8 @@
 
       const weekCoins = (Number(weekRec.baseCoin) || 0) + (Number(weekRec.bonusCoin) || 0) + (Number(weekRec.randomCoin) || 0);
       document.getElementById('logbook-week-coins').textContent = `${weekCoins} 枚`;
+
+      updateAdminUI();
     }
 
     function updateTeacherStampVisual(isStamped) {
@@ -1744,17 +2002,22 @@
     }
 
     function toggleTeacherStamp() {
+      if (!checkAdminAuth()) return;
       const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
       rec.teacherStamp = !rec.teacherStamp;
       if (rec.teacherStamp && rec.baseCoin === 0) {
         rec.baseCoin = 2;
       }
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderLogbook();
       showToast(rec.teacherStamp ? '已加蓋大船長審核章！💮' : '已取消大船長核章', rec.teacherStamp ? 'success' : 'info');
     }
 
     function updateLogbookCoins() {
+      if (!checkAdminAuth()) {
+        renderLogbook();
+        return;
+      }
       const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
       const isBaseChecked = document.getElementById('logbook-check-base').checked;
       const isBonusChecked = document.getElementById('logbook-check-bonus').checked;
@@ -1768,38 +2031,41 @@
         rec.teacherStamp = true;
       }
 
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderLogbook();
-      showToast('金幣核發已即時更新！🪙', 'success');
+      showToast('金幣核發已即時更新並同步！🪙', 'success');
     }
 
     function saveLogbookBonusDetails() {
+      if (!checkAdminAuth()) return;
       const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
       rec.bonusReason = document.getElementById('logbook-bonus-reason').value.trim();
       rec.randomReason = document.getElementById('logbook-random-reason').value.trim();
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
     }
 
     function saveLogbookChanges() {
-      saveLogbookInputs();
+      if (!checkAdminAuth()) return;
+      saveLogbookInputsLive();
       saveLogbookBonusDetails();
       updateCompletionRanks();
-      showToast('已成功儲存本日誌與所有審核紀錄！', 'success');
+      if (window.syncToCloud) window.syncToCloud(false);
       renderDashboard();
     }
 
     function toggleCheckItem(studentId, week, index, isChecked) {
       const rec = getWeekRecord(studentId, week);
       rec.checks[index] = isChecked;
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderLogbook();
     }
 
     function toggleRecite(studentId, week) {
+      if (!checkAdminAuth()) return;
       const rec = getWeekRecord(studentId, week);
       rec.recited = !rec.recited;
       updateCompletionRanks();
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderLogbook();
       showToast(rec.recited ? `已認證背誦第 ${week} 週口訣！🎉` : `已取消背誦標記`, rec.recited ? 'success' : 'info');
     }
@@ -1808,19 +2074,22 @@
       const student = appState.students.find(s => s.id === studentId);
       if (!student.perksUsed) student.perksUsed = {};
       student.perksUsed[perkName] = !student.perksUsed[perkName];
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderLogbook();
       showToast(student.perksUsed[perkName] ? '已標記特權卡為「已使用」' : '已恢復特權卡為「可使用」', 'info');
     }
 
-    function saveLogbookInputs() {
+    function saveLogbookInputsLive() {
       const rec = getWeekRecord(currentLogbookStudentId, currentSelectedWeek);
       const isGood = document.getElementById('parent-rating-good').checked;
       rec.parentRating = isGood ? 'good' : 'practicing';
       rec.parentNote = document.getElementById('parent-note-input').value.trim();
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
     }
 
+    /* ==========================================================================
+       視圖 4：大船長管理艦橋 (後台整批批改)
+       ========================================================================== */
     function renderBridge() {
       const weekSelect = document.getElementById('bridge-week-select');
       weekSelect.innerHTML = '';
@@ -1863,26 +2132,26 @@
             ${rec.parentNote ? `<span title="${rec.parentNote}" class="text-amber-800 font-medium">✓ 已回饋: ${rec.parentNote.substring(0, 10)}...</span>` : '<span class="text-slate-400">尚無回饋</span>'}
           </td>
           <td class="p-3 text-center">
-            <select id="bridge-base-${s.id}" class="bg-white text-sky-950 font-bold border border-sky-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
+            <select id="bridge-base-${s.id}" ${!isAdminAuthenticated ? 'disabled' : ''} class="bg-white text-sky-950 font-bold border border-sky-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
               <option value="0" ${rec.baseCoin == 0 ? 'selected' : ''}>0 枚</option>
               <option value="2" ${rec.baseCoin == 2 ? 'selected' : ''}>2 枚 (達標)</option>
             </select>
           </td>
           <td class="p-3 text-center">
-            <select id="bridge-bonus-${s.id}" class="bg-white text-amber-900 font-bold border border-amber-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
+            <select id="bridge-bonus-${s.id}" ${!isAdminAuthenticated ? 'disabled' : ''} class="bg-white text-amber-900 font-bold border border-amber-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
               <option value="0" ${rec.bonusCoin == 0 ? 'selected' : ''}>0 枚</option>
               <option value="1" ${rec.bonusCoin == 1 ? 'selected' : ''}>+1 枚 (卓越)</option>
             </select>
           </td>
           <td class="p-3 text-center">
-            <select id="bridge-random-${s.id}" class="bg-white text-emerald-900 font-bold border border-emerald-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
+            <select id="bridge-random-${s.id}" ${!isAdminAuthenticated ? 'disabled' : ''} class="bg-white text-emerald-900 font-bold border border-emerald-300 rounded px-2 py-1 text-xs outline-none shadow-2xs">
               <option value="0" ${rec.randomCoin == 0 ? 'selected' : ''}>0 枚</option>
               <option value="1" ${rec.randomCoin == 1 ? 'selected' : ''}>+1 枚 (助人/突破)</option>
             </select>
           </td>
           <td class="p-3 text-center">
             <label class="inline-flex items-center gap-1 cursor-pointer">
-              <input type="checkbox" id="bridge-recite-${s.id}" ${rec.recited ? 'checked' : ''} class="rounded text-amber-500 focus:ring-amber-400">
+              <input type="checkbox" id="bridge-recite-${s.id}" ${!isAdminAuthenticated ? 'disabled' : ''} ${rec.recited ? 'checked' : ''} class="rounded text-amber-500 focus:ring-amber-400">
               <span class="text-xs font-bold ${rec.recited ? 'text-amber-700' : 'text-slate-400'}">${rec.recited ? '已背熟' : '未完成'}</span>
             </label>
           </td>
@@ -1909,24 +2178,26 @@
         item.className = 'flex items-center gap-2';
         item.innerHTML = `
           <span class="text-xs text-slate-600 font-bold w-12">${s.id}號:</span>
-          <input type="text" id="edit-student-name-${s.id}" value="${s.name}" class="bg-white border border-sky-300 text-slate-800 rounded px-2.5 py-1 text-xs w-full focus:ring-1 focus:ring-amber-400 outline-none">
+          <input type="text" id="edit-student-name-${s.id}" ${!isAdminAuthenticated ? 'disabled' : ''} value="${s.name}" class="bg-white border border-sky-300 text-slate-800 rounded px-2.5 py-1 text-xs w-full focus:ring-1 focus:ring-amber-400 outline-none">
         `;
         nameEditor.appendChild(item);
       });
     }
 
     function quickApproveAll() {
+      if (!checkAdminAuth()) return;
       appState.students.forEach(s => {
         const rec = getWeekRecord(s.id, currentSelectedWeek);
         rec.baseCoin = 2;
         rec.teacherStamp = true;
       });
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(true);
       renderBridge();
       showToast('已將全班 6 位船員設定為基本達標 (+2 枚)！', 'success');
     }
 
     function rescueRopeAction() {
+      if (!checkAdminAuth()) return;
       showModal(
         '同舟共濟救援繩',
         '當週有船員卡關時，全班船員主動拋出救援繩（互助補位），可為船隻補上救援風帆，保住團隊全員達標獎勵！確定要為本週啟動救援風帆嗎？',
@@ -1944,7 +2215,7 @@
                   rec.teacherStamp = true;
                 }
               });
-              saveState();
+              if (window.syncToCloud) window.syncToCloud(true);
               renderBridge();
               showToast('同舟共濟！已成功拋出救援繩，全員達標！', 'success');
             } 
@@ -1954,6 +2225,7 @@
     }
 
     function saveBridgeChanges() {
+      if (!checkAdminAuth()) return;
       appState.students.forEach(s => {
         const rec = getWeekRecord(s.id, currentSelectedWeek);
         const baseEl = document.getElementById(`bridge-base-${s.id}`);
@@ -1969,20 +2241,21 @@
       });
 
       updateCompletionRanks();
-      saveState();
+      if (window.syncToCloud) window.syncToCloud(false);
       renderBridge();
-      showToast(`第 ${currentSelectedWeek} 週資料已成功結算並儲存！`, 'success');
+      showToast(`第 ${currentSelectedWeek} 週資料已成功結算並線上同步！`, 'success');
     }
 
     function saveStudentNames() {
+      if (!checkAdminAuth()) return;
       appState.students.forEach(s => {
         const input = document.getElementById(`edit-student-name-${s.id}`);
         if (input && input.value.trim()) {
           s.name = input.value.trim();
         }
       });
-      saveState();
-      showToast('船員姓名已更新完畢！', 'success');
+      if (window.syncToCloud) window.syncToCloud(false);
+      showToast('船員姓名已更新並完成線上同步！', 'success');
       renderDashboard();
     }
 
@@ -1990,7 +2263,7 @@
       const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appState, null, 2));
       const downloadAnchor = document.createElement('a');
       downloadAnchor.setAttribute("href", dataStr);
-      downloadAnchor.setAttribute("download", `三甲品格航海團_備份_${new Date().toISOString().slice(0,10)}.json`);
+      downloadAnchor.setAttribute("download", `三甲品格航海團_雲端備份_${new Date().toISOString().slice(0,10)}.json`);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
@@ -1998,6 +2271,7 @@
     }
 
     function importDataJSON(event) {
+      if (!checkAdminAuth()) return;
       const file = event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
@@ -2007,9 +2281,9 @@
           if (imported && imported.students && imported.records) {
             appState = imported;
             if (!appState.completionRanks) appState.completionRanks = [];
-            saveState();
+            if (window.syncToCloud) window.syncToCloud(false);
             renderDashboard();
-            showToast('備份資料已成功匯入！', 'success');
+            showToast('備份資料已成功匯入並同步至雲端！', 'success');
           } else {
             showToast('檔案格式不正確，匯入失敗', 'warning');
           }
@@ -2020,31 +2294,10 @@
       reader.readAsText(file);
     }
 
-    function confirmResetData() {
-      showModal(
-        '危險操作：清除並重設資料',
-        '此動作將會清除這台電腦上的所有航海日誌、金幣與背誦紀錄，並回到初始狀態。確定要重設嗎？',
-        '⚠️',
-        [
-          { label: '取消', primary: false },
-          {
-            label: '確定重設',
-            primary: true,
-            onClick: () => {
-              localStorage.removeItem(STORAGE_KEY);
-              appState = createInitialState();
-              saveState();
-              renderDashboard();
-              showToast('資料已重設為初始範本', 'info');
-            }
-          }
-        ]
-      );
-    }
-
-    // 頁面加載完成後啟動首頁
+    // 初始化啟動畫面
     window.addEventListener('DOMContentLoaded', () => {
       renderDashboard();
+      updateAdminUI();
     });
   </script>
 </body>
