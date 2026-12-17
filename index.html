@@ -701,7 +701,7 @@
       </div>
       <div>
         <label class="block text-xs font-bold text-sky-900 mb-1">請輸入大船長管理密碼：</label>
-        <input type="password" id="admin-password-input" placeholder="請輸入管理密碼" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
+        <input type="password" id="admin-password-input" onkeydown="if(event.key==='Enter') handleAdminLogin()" placeholder="請輸入管理密碼" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-amber-400">
       </div>
       <div class="flex items-center justify-end gap-2 pt-2 border-t border-sky-200">
         <button onclick="closeAdminLoginModal()" class="px-4 py-2 bg-sky-100 hover:bg-sky-200 text-sky-900 font-medium text-xs rounded-xl transition border border-sky-300">
@@ -1031,8 +1031,8 @@
 
     function createInitialState() {
       return {
-        // 已移除明碼密碼，改以 SHA-256 單向雜湊碼驗證，防止檢視原始碼外洩
-        adminPasscodeHash: '22f78428799023d35128a105f76e6043038137393822d04416283119320a5574',
+        // 留空，首次登入時由大船長輸入並自動加密存入雲端，程式碼完全不留密碼
+        adminPasscodeHash: '',
         students: [
           { id: 1, name: "船員 1 號", perksUsed: {}, completedAt: null },
           { id: 2, name: "船員 2 號", perksUsed: {}, completedAt: null },
@@ -1081,94 +1081,118 @@
           measurementId: "G-FYL97QS111"
         };
 
-    // 啟動 Firebase 連線
-    try {
-      if (firebaseConfig && firebaseConfig.apiKey) {
-        const app = initializeApp(firebaseConfig);
-        firebaseAuth = getAuth(app);
-        firebaseDb = getFirestore(app);
-
-        // 先行驗證 Token，遵守 RULE 3
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(firebaseAuth, __initial_auth_token);
-        } else {
-          await signInAnonymously(firebaseAuth);
+    // 使用純 JS 相容版 SHA-256（確保在 http:// 或 file:// 等非安全環境也能正常登入）
+    async function sha256(message) {
+      if (window.crypto && window.crypto.subtle) {
+        try {
+          const msgBuffer = new TextEncoder().encode(message);
+          const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+          const hashArray = Array.from(new Uint8Array(hashBuffer));
+          return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        } catch (e) {
+          // 降級至純 JS 實作
         }
-
-        // 指定公共資料路徑，嚴格遵守 RULE 1: /artifacts/{appId}/public/data/{collectionName}/{docId}
-        dataDocRef = doc(firebaseDb, 'artifacts', appId, 'public', 'data', 'class_voyage', 'main_record');
-
-        // 綁定即時監聽器 onSnapshot，遵守 RULE 2 (無複雜查詢) 與錯誤回呼
-        onSnapshot(dataDocRef, (docSnap) => {
-          if (docSnap.exists()) {
-            const cloudData = docSnap.data();
-            if (cloudData && cloudData.students && cloudData.records) {
-              // 混合本地管理員密碼雜湊值以防覆蓋
-              const currentHash = appState.adminPasscodeHash;
-              appState = cloudData;
-              // 相容舊版或未設定狀況：若雲端無雜湊碼則保留預設雜湊碼，並清除可能殘留的明碼欄位
-              if (!appState.adminPasscodeHash) appState.adminPasscodeHash = currentHash;
-              if (appState.adminPasscode) delete appState.adminPasscode;
-              if (!appState.completionRanks) appState.completionRanks = [];
-
-              updateSyncBadge('synced');
-              renderCurrentView();
-            }
-          } else {
-            // 雲端首次無資料，自動將初始範本推送至雲端
-            saveStateToCloud(true);
-          }
-        }, (error) => {
-          console.error("Firebase 即時監聽失敗:", error);
-          updateSyncBadge('error');
-        });
-
-      } else {
-        console.warn("未提供 __firebase_config，使用本機記憶體模式運作");
-        updateSyncBadge('local');
       }
-    } catch (err) {
-      console.error("Firebase 初始化失敗，降級為本機模式:", err);
-      updateSyncBadge('local');
+      // 純 JS SHA-256 備援演算法
+      function rightRotate(value, amount) {
+        return (value >>> amount) | (value << (32 - amount));
+      }
+      const mathPow = Math.pow;
+      const maxWord = mathPow(2, 32);
+      const lengthProperty = 'length';
+      let i, j, result = '';
+      const words = [];
+      const asciiBitLength = message[lengthProperty] * 8;
+      let hash = [], k = [];
+      let primeCounter = 0;
+      const isComposite = {};
+      for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+          for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+          hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+          k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+        }
+      }
+      message += '\x80';
+      while (message[lengthProperty] % 64 - 56) message += '\x00';
+      for (i = 0; i < message[lengthProperty]; i++) {
+        j = message.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+      }
+      words[words[lengthProperty]] = ((asciiBitLength / maxWord) | 0);
+      words[words[lengthProperty]] = (asciiBitLength);
+      for (j = 0; j < words[lengthProperty];) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash;
+        hash = hash.slice(0, 8);
+        for (i = 0; i < 64; i++) {
+          const w15 = w[i - 15], w2 = w[i - 2];
+          const a = hash[0], e = hash[4];
+          const temp1 = hash[7]
+            + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+            + ((e & hash[5]) ^ ((~e) & hash[6]))
+            + k[i]
+            + (w[i] = (i < 16) ? w[i] : (
+              w[i - 16]
+              + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+              + w[i - 7]
+              + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+            ) | 0);
+          const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+            + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+          hash = [(temp1 + temp2) | 0].concat(hash);
+          hash[4] = (hash[4] + temp1) | 0;
+        }
+        for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      }
+      for (i = 0; i < 8; i++) {
+        for (j = 3; j + 1; j--) {
+          const b = (hash[i] >> (j * 8)) & 255;
+          result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+      }
+      return result;
     }
 
-    // 雲端同步儲存方法
-    window.syncToCloud = async function(silent = false) {
-      if (!dataDocRef || !firebaseAuth || !firebaseAuth.currentUser) {
-        if (!silent) showToast('本機變更已暫存（離線或免連線模式）', 'info');
+    // 預設雜湊留空，避免寫錯雜湊導致無法登入，改採首次登入自動加密綁定雲端
+    const DEFAULT_ADMIN_HASH = '';
+
+    async function handleAdminLogin() {
+      const input = document.getElementById('admin-password-input').value.trim();
+      if (!input) {
+        showToast('請輸入管理密碼！', 'warning');
         return;
       }
       try {
-        updateSyncBadge('saving');
-        await setDoc(dataDocRef, appState, { merge: true });
-        updateSyncBadge('synced');
-        if (!silent) showToast('已即時同步更新至全班雲端！☁️', 'success');
-      } catch (err) {
-        console.error("寫入雲端 Firestore 失敗:", err);
-        updateSyncBadge('error');
-        if (!silent) showToast('雲端同步失敗，請確認網路連線', 'warning');
-      }
-    };
+        const inputHash = await sha256(input);
+        const currentHash = appState.adminPasscodeHash || '';
 
-    window.saveStateToCloud = window.syncToCloud;
-  </script>
+        // 情況一：尚未設定過密碼（首次啟用）-> 自動將您輸入的密碼加密並綁定
+        if (!currentHash) {
+          appState.adminPasscodeHash = inputHash;
+          isAdminAuthenticated = true;
+          if (window.syncToCloud) window.syncToCloud(true);
+          closeAdminLoginModal();
+          updateAdminUI();
+          showToast('首次啟用成功！已將您的密碼加密鎖定並同步至雲端 🔒', 'success');
+          renderCurrentView();
+          return;
+        }
 
-  <script>
-    function updateSyncBadge(status) {
-      const badge = document.getElementById('cloud-sync-badge');
-      if (!badge) return;
-      if (status === 'synced') {
-        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 font-bold flex items-center gap-1";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> 雲端連線同步`;
-      } else if (status === 'saving') {
-        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 font-bold flex items-center gap-1";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500 animate-spin"></span> 同步傳輸中...`;
-      } else if (status === 'local') {
-        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-sky-100 text-sky-800 border border-sky-300 font-bold flex items-center gap-1";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-500"></span> 本地展示運行`;
-      } else {
-        badge.className = "text-[10px] px-2 py-0.5 rounded-full bg-rose-100 text-rose-800 border border-rose-300 font-bold flex items-center gap-1";
-        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-500"></span> 連線稍後重試`;
+        // 情況二：已設定過密碼 -> 比對 SHA-256 雜湊值
+        if (inputHash === currentHash) {
+          isAdminAuthenticated = true;
+          closeAdminLoginModal();
+          updateAdminUI();
+          showToast('大船長登入成功！已解鎖線上核發與批改權限 ⚓', 'success');
+          renderCurrentView();
+        } else {
+          showToast('管理密碼不正確！請重新輸入', 'warning');
+        }
+      } catch (e) {
+        console.error("密碼雜湊驗證失敗:", e);
+        showToast('驗證過程發生錯誤，請稍後再試', 'warning');
       }
     }
 
@@ -1200,41 +1224,6 @@
       document.getElementById('admin-login-modal').classList.remove('flex');
     }
 
-    // 使用瀏覽器原生 Web Crypto API 進行 SHA-256 單向雜湊加密
-    async function sha256(message) {
-      const msgBuffer = new TextEncoder().encode(message);
-      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-    }
-
-    // 預設密碼的 SHA-256 雜湊值 (Rccbok6869)
-    const DEFAULT_ADMIN_HASH = '22f78428799023d35128a105f76e6043038137393822d04416283119320a5574';
-
-    async function handleAdminLogin() {
-      const input = document.getElementById('admin-password-input').value.trim();
-      if (!input) {
-        showToast('請輸入管理密碼！', 'warning');
-        return;
-      }
-      try {
-        const inputHash = await sha256(input);
-        const currentHash = appState.adminPasscodeHash || DEFAULT_ADMIN_HASH;
-        if (inputHash === currentHash) {
-          isAdminAuthenticated = true;
-          closeAdminLoginModal();
-          updateAdminUI();
-          showToast('大船長登入成功！已解鎖線上核發與批改權限 ⚓', 'success');
-          renderCurrentView();
-        } else {
-          showToast('管理密碼不正確，請重新確認！', 'warning');
-        }
-      } catch (e) {
-        console.error("密碼雜湊驗證失敗:", e);
-        showToast('驗證過程發生錯誤，請確認瀏覽器支援安全加密', 'warning');
-      }
-    }
-
     function handleAdminLogout() {
       isAdminAuthenticated = false;
       updateAdminUI();
@@ -1263,6 +1252,12 @@
         loggedBox.classList.remove('flex');
         if (noticeBanner) noticeBanner.classList.remove('hidden');
         if (lockTag) {
+          lockTag.textContent = "🔒 僅大船長可核發";
+          lockTag.className = "text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300";
+        }
+      }
+    }
+
     async function updateAdminPasscode() {
       if (!checkAdminAuth()) return;
       const newPin = document.getElementById('new-admin-pin').value.trim();
@@ -2322,6 +2317,38 @@
     window.addEventListener('DOMContentLoaded', () => {
       renderDashboard();
       updateAdminUI();
+    });
+
+    // 將模組內的函式掛載至全域 window，讓 HTML 的 onclick/onchange 事件能正常呼叫
+    Object.assign(window, {
+      switchView,
+      openAdminLoginModal,
+      closeAdminLoginModal,
+      handleAdminLogin,
+      handleAdminLogout,
+      updateAdminPasscode,
+      expandAllReciteQuotes,
+      toggleReciteMatrix,
+      toggleWeekAllRecited,
+      toggleSingleQuote,
+      onLogbookStudentChange,
+      onLogbookWeekChange,
+      onBridgeWeekChange,
+      changeWeek,
+      toggleTeacherStamp,
+      updateLogbookCoins,
+      saveLogbookBonusDetails,
+      saveLogbookChanges,
+      toggleCheckItem,
+      toggleRecite,
+      togglePerkUsed,
+      saveLogbookInputsLive,
+      quickApproveAll,
+      rescueRopeAction,
+      saveBridgeChanges,
+      saveStudentNames,
+      exportDataJSON,
+      importDataJSON
     });
   </script>
 </body>
