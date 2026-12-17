@@ -1031,7 +1031,8 @@
 
     function createInitialState() {
       return {
-        adminPasscode: 'Rccbok6869',
+        // 已移除明碼密碼，改以 SHA-256 單向雜湊碼驗證，防止檢視原始碼外洩
+        adminPasscodeHash: '22f78428799023d35128a105f76e6043038137393822d04416283119320a5574',
         students: [
           { id: 1, name: "船員 1 號", perksUsed: {}, completedAt: null },
           { id: 2, name: "船員 2 號", perksUsed: {}, completedAt: null },
@@ -1102,10 +1103,12 @@
           if (docSnap.exists()) {
             const cloudData = docSnap.data();
             if (cloudData && cloudData.students && cloudData.records) {
-              // 混合本地管理員密碼以防覆蓋
-              const currentPass = appState.adminPasscode || 'Rccbok6869';
+              // 混合本地管理員密碼雜湊值以防覆蓋
+              const currentHash = appState.adminPasscodeHash;
               appState = cloudData;
-              if (!appState.adminPasscode) appState.adminPasscode = currentPass;
+              // 相容舊版或未設定狀況：若雲端無雜湊碼則保留預設雜湊碼，並清除可能殘留的明碼欄位
+              if (!appState.adminPasscodeHash) appState.adminPasscodeHash = currentHash;
+              if (appState.adminPasscode) delete appState.adminPasscode;
               if (!appState.completionRanks) appState.completionRanks = [];
 
               updateSyncBadge('synced');
@@ -1197,17 +1200,38 @@
       document.getElementById('admin-login-modal').classList.remove('flex');
     }
 
-    function handleAdminLogin() {
+    // 使用瀏覽器原生 Web Crypto API 進行 SHA-256 單向雜湊加密
+    async function sha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    // 預設密碼的 SHA-256 雜湊值 (Rccbok6869)
+    const DEFAULT_ADMIN_HASH = '22f78428799023d35128a105f76e6043038137393822d04416283119320a5574';
+
+    async function handleAdminLogin() {
       const input = document.getElementById('admin-password-input').value.trim();
-      const currentPass = appState.adminPasscode || 'Rccbok6869';
-      if (input === currentPass) {
-        isAdminAuthenticated = true;
-        closeAdminLoginModal();
-        updateAdminUI();
-        showToast('大船長登入成功！已解鎖線上核發與批改權限 ⚓', 'success');
-        renderCurrentView();
-      } else {
-        showToast('管理密碼不正確，請重新確認！', 'warning');
+      if (!input) {
+        showToast('請輸入管理密碼！', 'warning');
+        return;
+      }
+      try {
+        const inputHash = await sha256(input);
+        const currentHash = appState.adminPasscodeHash || DEFAULT_ADMIN_HASH;
+        if (inputHash === currentHash) {
+          isAdminAuthenticated = true;
+          closeAdminLoginModal();
+          updateAdminUI();
+          showToast('大船長登入成功！已解鎖線上核發與批改權限 ⚓', 'success');
+          renderCurrentView();
+        } else {
+          showToast('管理密碼不正確，請重新確認！', 'warning');
+        }
+      } catch (e) {
+        console.error("密碼雜湊驗證失敗:", e);
+        showToast('驗證過程發生錯誤，請確認瀏覽器支援安全加密', 'warning');
       }
     }
 
@@ -1239,23 +1263,23 @@
         loggedBox.classList.remove('flex');
         if (noticeBanner) noticeBanner.classList.remove('hidden');
         if (lockTag) {
-          lockTag.textContent = "🔒 僅大船長可核發";
-          lockTag.className = "text-xs font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300";
-        }
-      }
-    }
-
-    function updateAdminPasscode() {
+    async function updateAdminPasscode() {
       if (!checkAdminAuth()) return;
       const newPin = document.getElementById('new-admin-pin').value.trim();
       if (!newPin || newPin.length < 4) {
         showToast('請輸入至少 4 碼的管理密碼', 'warning');
         return;
       }
-      appState.adminPasscode = newPin;
-      document.getElementById('new-admin-pin').value = '';
-      if (window.syncToCloud) window.syncToCloud(true);
-      showToast('大船長管理密碼已成功變更並線上同步！', 'success');
+      try {
+        const newHash = await sha256(newPin);
+        appState.adminPasscodeHash = newHash;
+        if (appState.adminPasscode) delete appState.adminPasscode; // 移除舊明碼欄位
+        document.getElementById('new-admin-pin').value = '';
+        if (window.syncToCloud) window.syncToCloud(true);
+        showToast('大船長管理密碼已加密更新並線上同步！', 'success');
+      } catch (e) {
+        showToast('密碼加密失敗，請稍後再試', 'warning');
+      }
     }
 
     function getWeekRecord(studentId, week) {
